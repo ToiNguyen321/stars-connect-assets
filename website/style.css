@@ -60,11 +60,11 @@ dialog button{position:absolute;right:10px;top:10px;font-size:26px}
 .platforms a{display:block;position:relative;padding:24px;border:1px solid var(--line);border-radius:18px;background:#111e3d;font-weight:600}
 .platforms a:hover{border-color:var(--gold)}
 .platforms svg{position:absolute;right:18px;top:26px;color:var(--gold)}
-small,.note{display:block;color:#b4c4e6;font-size:14px;margin-top:10px;font-weight:400}
-.platforms a[aria-disabled]{cursor:default;opacity:.75;pointer-events:none}
+small{display:block;color:#b4c4e6;font-size:14px;margin-top:10px;font-weight:400}
+.platforms{grid-template-columns:repeat(3,minmax(0,1fr))}
 footer{padding:40px 0}
 @media(max-width:1000px){
-.wrap{width:90%}.platforms{grid-template-columns:repeat(2,1fr)}.art{width:57%;right:-6%}
+.wrap{width:90%}.art{width:57%;right:-6%}
 .brand{font-size:21px}.copy p{font-size:16px}.outline{padding:8px 15px}
 }
 @media(max-width:800px){
@@ -82,7 +82,7 @@ h1{font-size:clamp(74px,16vw,96px);margin:13px 0 20px}
 .primary{padding:13px 19px}.actions svg{width:20px}
 .scroll{bottom:10px}.block{padding:60px 0}.guide{display:flex;flex-direction:column;gap:25px}.guide img{width:70%}
 .controls{position:static;justify-content:center}#pictures{grid-template-columns:1fr 1fr;gap:12px}
-#pictures button{font-size:14px}.platforms{gap:10px}.platforms a{font-size:14px;padding:15px}.platforms svg{position:static;display:block;margin-bottom:8px}
+#pictures button{font-size:14px}.platforms{gap:10px;grid-template-columns:1fr}.platforms a{font-size:14px;padding:15px}.platforms svg{top:calc(50% - 11px)}
 p,ol{font-size:16px}
 }
 @media(max-width:380px){.outline svg{display:none}.actions{gap:10px}.primary{padding:12px}}

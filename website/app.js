@@ -87,32 +87,3 @@ showPage(0);
 
 const icon = $('.outline svg');
 document.querySelectorAll('.platforms a').forEach(a=>a.prepend(icon.cloneNode(true)));
-async function resolveIOS(){
-  const ios=$('#ios');
-  if(location.protocol==='file:')return;
-  if(['localhost','127.0.0.1','[::1]'].includes(location.hostname)){
-    try{
-      const res=await fetch(ios.href,{method:'HEAD'});
-      if(res.ok && !res.headers.get('content-type')?.includes('text/html'))return;
-    }catch{ /* Try Releases below. */ }
-  }
-  ios.removeAttribute('href');
-  ios.setAttribute('aria-disabled','true');
-  ios.querySelector('svg').remove();
-  $('.note').hidden=true;
-  ios.removeAttribute('download');
-  $('#ios small').textContent='Chưa có bản tải';
-  fetch('https://api.github.com/repos/ToiNguyen321/stars-connect-assets/releases/latest')
-    .then(r=>r.json()).then(data=>{
-      const zip=data.assets?.find(a=>a.name==='Stars-Connect-iOS-Xcode.zip');
-      if(zip){
-        ios.href=zip.browser_download_url;
-        ios.removeAttribute('aria-disabled');
-        ios.prepend(icon.cloneNode(true));
-        $('.note').hidden=false;
-        $('#ios small').textContent='Xcode Workspace · '+Math.round(zip.size/1048576)+' MB';
-      }
-    }).catch(()=>{ /* Leave iOS unavailable. */ });
-}
-
-resolveIOS();

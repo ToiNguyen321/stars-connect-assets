@@ -70,7 +70,8 @@ for key,items in groups.items():
             archive.writestr(ZipInfo(file.relative_to(bundle.parent/key).as_posix()),
                              file.read_bytes(), compress_type=ZIP_DEFLATED)
     save(key+'.json',dict(schemaVersion=1,revision=revision,bundle=info(bundle),items=items))
-(root/'website/catalog.js').write_text('const catalog = '+json.dumps(groups,ensure_ascii=False,indent=2)+';\n')
+levels = [dict(path=i['path'],alt=i['alt']) for i in groups['gallery'] if '/60-' in i['path']]
+(root/'website/gallery.js').write_text('const levels = '+json.dumps(levels,ensure_ascii=False,indent=2)+';\n')
 downloads = {}
 (root/'downloads').mkdir(exist_ok=True)
 for key,filename in [('android','Android.apk'),('windows','Windows-x64.zip'),('macos','macOS.zip')]:

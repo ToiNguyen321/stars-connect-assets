@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#07132f">
-<meta name="description" content="Nối sao bằng một nét, mở khóa 60 bức tranh trong Stars Connect. Tải game và khám phá kho tài nguyên.">
+<meta name="description" content="Nối sao bằng một nét, mở khóa 60 bức tranh trong Stars Connect. Tải game và chơi ngoại tuyến.">
 <title>Stars Connect · Nối sao một nét</title>
 <link rel="icon" href="website/icon.svg">
-<link rel="stylesheet" href="website/style.css">
-<script defer src="website/catalog.js"></script>
-<script defer src="website/app.js"></script>
+<link rel="stylesheet" href="website/style.css?v=2">
+<script defer src="website/gallery.js"></script>
+<script defer src="website/app.js?v=2"></script>
 </head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -22,7 +22,7 @@
 <canvas aria-hidden="true"></canvas>
 <header class="wrap">
 <a class="brand" href="#home"><svg><use href="#star"/></svg>Stars Connect</a>
-<nav id="navigation"><a href="#home">Trang chủ</a><a href="#guide">Cách chơi</a><a href="#gallery">Thư viện</a><a href="#assets">Kho asset</a></nav>
+<nav id="navigation"><a href="#home">Trang chủ</a><a href="#guide">Cách chơi</a><a href="#gallery">Thư viện</a></nav>
 <a class="outline" href="#download"><svg><use href="#down"/></svg>Tải game</a>
 <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation">☰</button>
 </header>
@@ -59,14 +59,9 @@
 </div>
 <p class="note">Bản iOS là dự án Xcode. Giải nén trên macOS và mở Unity-iPhone.xcworkspace để biên dịch.</p>
 </section>
-<section class="wrap block" id="assets">
-<div class="label">✦ Dành cho nhà phát triển</div><h2>Kho asset</h2>
-<div class="filters"><select aria-label="Nhóm tài nguyên"><option value="assets">Hình ảnh</option><option value="maps">Dữ liệu màn</option><option value="artworks">Gói tranh</option><option value="gallery">Ảnh chụp</option></select>
-<input type="search" placeholder="Tìm tên tệp hoặc màn…" aria-label="Tìm tài nguyên"><a id="bundle" download>Tải cả nhóm (ZIP) ↓</a><a id="manifest" download>Tải manifest ↓</a></div>
-<div id="files"></div><button id="more">Xem thêm</button>
-</section>
+
 </main>
-<footer class="wrap"><a class="brand" href="#home"><svg><use href="#star"/></svg>Stars Connect</a><a href="https://github.com/ToiNguyen321/stars-connect-assets">GitHub ↗</a></footer>
+<footer class="wrap"><a class="brand" href="#home"><svg><use href="#star"/></svg>Stars Connect</a><a href="#home">Về đầu trang ↑</a></footer>
 <dialog><button aria-label="Đóng">×</button><img alt=""><p></p></dialog>
 </body>
 </html>

@@ -4,7 +4,7 @@ Landing page tiếng Việt và kho nội dung tĩnh cho game Unity Stars Connec
 
 | Đường dẫn | Nội dung |
 | --- | --- |
-| `website/` | CSS, JavaScript, biểu tượng và chỉ mục dùng cả khi mở file trực tiếp |
+| `website/` | CSS, JavaScript, biểu tượng và danh sách ảnh màn chơi |
 | `content/v1/` | Hình ảnh, dữ liệu màn, gói tranh và ảnh chụp. Mỗi nhóm có một ZIP |
 | `downloads/` | Bản Android ARM64, Windows x64, macOS ARM64 và dự án iOS cục bộ |
 | `manifests/` | [Danh sách tệp và SHA-256](docs/content-contract.md) |
@@ -24,6 +24,6 @@ Khi thay nội dung, tăng `revision` trong sync.py trước khi nhập để gi
 
 ## Phát hành
 
-GitHub Pages dùng nhánh main, thư mục gốc. Ba file Android, Windows và macOS nằm trực tiếp trong downloads. Dự án Xcode lớn nên được bỏ qua trong Git. Sau khi duyệt bản xuất để chia sẻ, đính kèm `Stars-Connect-iOS-Xcode.zip` vào GitHub Release mới nhất của repo này. Trang công khai tra cứu tên file đó qua GitHub API và dẫn tới danh sách Releases khi chưa có file hoặc API không khả dụng. Bản iOS cần Xcode và cấu hình ký trên máy người dùng.
+GitHub Pages dùng nhánh main, thư mục gốc. Ba file Android, Windows và macOS nằm trực tiếp trong downloads. Dự án Xcode lớn nên được bỏ qua trong Git. Sau khi duyệt bản xuất để chia sẻ, đính kèm `Stars-Connect-iOS-Xcode.zip` vào GitHub Release mới nhất của repo này. Trang công khai tra cứu tên file đó qua GitHub API và chỉ bật liên kết tải iOS khi tìm thấy tệp. Bản iOS cần Xcode và cấu hình ký trên máy người dùng.
 
 Kho này phục vụ tệp tĩnh. Việc kích hoạt gói tải từ mạng trong Unity cần được triển khai riêng.

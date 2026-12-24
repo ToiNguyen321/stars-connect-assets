@@ -62,7 +62,7 @@ window.addEventListener('resize',sky);
 const dialog = $('dialog');
 dialog.onclick = e => { if(e.target===dialog || e.target.closest('button'))dialog.close(); };
 let offset = 0;
-const levels = catalog.gallery.filter(item => item.path.includes('/60-'));
+
 function showPage(delta){
   offset = (offset+delta+levels.length)%levels.length;
   $('#count').textContent = (offset+1)+'–'+(offset+4)+' / '+levels.length;
@@ -96,40 +96,23 @@ async function resolveIOS(){
       if(res.ok && !res.headers.get('content-type')?.includes('text/html'))return;
     }catch{ /* Try Releases below. */ }
   }
-  const releases='https://github.com/ToiNguyen321/stars-connect-assets/releases';
-  ios.href=releases;
+  ios.removeAttribute('href');
+  ios.setAttribute('aria-disabled','true');
+  ios.querySelector('svg').remove();
+  $('.note').hidden=true;
   ios.removeAttribute('download');
-  $('#ios small').textContent='Xcode · Xem Releases ↗';
+  $('#ios small').textContent='Chưa có bản tải';
   fetch('https://api.github.com/repos/ToiNguyen321/stars-connect-assets/releases/latest')
     .then(r=>r.json()).then(data=>{
       const zip=data.assets?.find(a=>a.name==='Stars-Connect-iOS-Xcode.zip');
       if(zip){
         ios.href=zip.browser_download_url;
+        ios.removeAttribute('aria-disabled');
+        ios.prepend(icon.cloneNode(true));
+        $('.note').hidden=false;
         $('#ios small').textContent='Xcode Workspace · '+Math.round(zip.size/1048576)+' MB';
       }
-    }).catch(()=>{ /* Keep the release archive link when offline. */ });
+    }).catch(()=>{ /* Leave iOS unavailable. */ });
 }
 
 resolveIOS();
-
-let limit = 8;
-function renderFiles(){
-  const group=$('select').value, term=$('input').value.trim().toLowerCase();
-  const items=catalog[group].filter(i=>[i.path.split('/').pop(),i.alt].join(' ').toLowerCase().includes(term));
-  $('#bundle').href='content/v'+catalog[group][0].version+'/'+group+'.zip';
-  $('#manifest').href='manifests/'+group+'.json';
-  $('#files').replaceChildren(...items.slice(0,limit).map(item=>{
-    const link=document.createElement('a'), size=document.createElement('small');
-    link.href=item.path;
-    link.download='';
-    size.textContent=item.bytes>=1048576?(item.bytes/1048576).toFixed(1)+' MB':Math.ceil(item.bytes/1024)+' KB';
-    link.append(item.alt || item.path.split('/').pop(),size,icon.cloneNode(true));
-    return link;
-  }));
-  if(!items.length)$('#files').textContent='Không tìm thấy tệp trong nhóm này.';
-  $('#more').hidden=limit>=items.length;
-}
-$('select').onchange=()=>{ $('input').value='';limit=8;renderFiles(); };
-$('input').oninput=()=>{ limit=8;renderFiles(); };
-$('#more').onclick=()=>{ limit+=12;renderFiles(); };
-renderFiles();

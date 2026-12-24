@@ -12,11 +12,14 @@ def check(item):
     assert hashlib.sha256(path.read_bytes()).hexdigest() == item['sha256'], path
     return path
 
-index = json.loads((root/'website/catalog.js').read_text().removeprefix('const catalog = ').strip().removesuffix(';'))
+index = {}
+levels = json.loads((root/'website/gallery.js').read_text().removeprefix('const levels = ').strip().removesuffix(';'))
 ids = set()
-for group, entries in index.items():
+for group in ('assets','maps','artworks','gallery'):
     manifest = json.loads((root/'manifests'/f'{group}.json').read_text())
-    assert entries == manifest['items']
+    entries = index[group] = manifest['items']
+    if group == 'gallery':
+        assert levels == [dict(path=i['path'],alt=i['alt']) for i in entries if '/60-' in i['path']]
     with ZipFile(check(manifest['bundle'])) as bundle:
         assert len(bundle.namelist()) == len(entries)
         for item in entries:

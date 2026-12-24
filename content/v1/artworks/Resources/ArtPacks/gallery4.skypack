@@ -1,0 +1,62 @@
+{
+  "pictures": [
+    {
+      "id": "windkite",
+      "tile": 2,
+      "source": "Editor/Illustrations/Sheet3.png",
+      "grid": 3,
+      "top": 0,
+      "bottom": 418,
+      "fit": [
+        1,
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "id": "mushroom",
+      "tile": 3,
+      "source": "Editor/Illustrations/Sheet3.png",
+      "grid": 3,
+      "top": 418,
+      "bottom": 818,
+      "fit": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "bat",
+      "tile": 4,
+      "source": "Editor/Illustrations/Sheet3.png",
+      "grid": 3,
+      "top": 418,
+      "bottom": 818
+    },
+    {
+      "id": "lighthouse",
+      "tile": 5,
+      "source": "Editor/Illustrations/Sheet3.png",
+      "grid": 3,
+      "top": 418,
+      "bottom": 818,
+      "fit": [
+        2,
+        0,
+        -1,
+        2
+      ]
+    },
+    {
+      "id": "sunflower",
+      "tile": 6,
+      "source": "Editor/Illustrations/Sheet3.png",
+      "grid": 3,
+      "top": 818,
+      "bottom": 1254
+    }
+  ]
+}

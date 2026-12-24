@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>Stars Connect</title>
+  <defs>
+    <linearGradient id="sky" x1=".15" y1="0" x2=".82" y2="1">
+      <stop stop-color="#071958"/>
+      <stop offset=".58" stop-color="#103EA1"/>
+      <stop offset="1" stop-color="#3158CE"/>
+    </linearGradient>
+    <radialGradient id="dawn" cx=".33" cy="1.19" r=".87">
+      <stop stop-color="#AB83FF" stop-opacity=".78"/>
+      <stop offset=".63" stop-color="#2776FF" stop-opacity=".36"/>
+      <stop offset="1" stop-color="#2376FC" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ray" x2="0" y2="1">
+      <stop stop-color="#FFF3BD"/>
+      <stop offset=".48" stop-color="#FFDC72"/>
+      <stop offset="1" stop-color="#FFB83D"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0H1024V1024H0Z"/>
+  <path fill="url(#dawn)" d="M0 0H1024V1024H0Z"/>
+  <path fill="none" stroke="url(#ray)" stroke-linejoin="round" stroke-width="40" d="M512 195L728 835 164 434H860L296 835Z"/>
+  <g fill="#FFFDF4">
+    <circle cx="164" cy="434" r="51"/>
+    <circle cx="860" cy="434" r="51"/>
+    <circle cx="728" cy="835" r="51"/>
+    <circle cx="296" cy="835" r="51"/>
+  </g>
+  <path fill="#FFE17D" d="M512 71C534 167 540 173 636 195C540 217 534 223 512 319C490 223 484 217 388 195C484 173 490 167 512 71Z"/>
+</svg>

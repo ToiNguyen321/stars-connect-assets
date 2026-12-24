@@ -1,0 +1,56 @@
+{
+  "pictures": [
+    {
+      "id": "pinwheel",
+      "tile": 0,
+      "source": "Editor/Illustrations/Sheet1.png",
+      "grid": 3,
+      "top": 0,
+      "bottom": 398,
+      "fit": [
+        -2,
+        1,
+        1,
+        -3
+      ]
+    },
+    {
+      "id": "compass",
+      "tile": 1,
+      "source": "Editor/Illustrations/Sheet1.png",
+      "grid": 3,
+      "top": 0,
+      "bottom": 398
+    },
+    {
+      "id": "dahlia",
+      "tile": 2,
+      "source": "Editor/Illustrations/Sheet1.png",
+      "grid": 3,
+      "top": 0,
+      "bottom": 398
+    },
+    {
+      "id": "frost",
+      "tile": 3,
+      "source": "Editor/Illustrations/Sheet1.png",
+      "grid": 3,
+      "top": 398,
+      "bottom": 780
+    },
+    {
+      "id": "crown",
+      "tile": 4,
+      "source": "Editor/Illustrations/Sheet1.png",
+      "grid": 3,
+      "top": 398,
+      "bottom": 780,
+      "fit": [
+        0,
+        1,
+        0,
+        -1
+      ]
+    }
+  ]
+}

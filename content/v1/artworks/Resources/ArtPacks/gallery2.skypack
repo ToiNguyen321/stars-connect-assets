@@ -1,0 +1,62 @@
+{
+  "pictures": [
+    {
+      "id": "volcano",
+      "tile": 1,
+      "source": "Editor/Illustrations/Sheet2.png",
+      "grid": 3,
+      "top": 0,
+      "bottom": 413,
+      "fit": [
+        3,
+        -1,
+        -2,
+        3
+      ]
+    },
+    {
+      "id": "guitar",
+      "tile": 2,
+      "source": "Editor/Illustrations/Sheet2.png",
+      "grid": 3,
+      "top": 0,
+      "bottom": 413
+    },
+    {
+      "id": "turtle",
+      "tile": 3,
+      "source": "Editor/Illustrations/Sheet2.png",
+      "grid": 3,
+      "top": 413,
+      "bottom": 825,
+      "fit": [
+        1,
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "id": "balloon",
+      "tile": 4,
+      "source": "Editor/Illustrations/Sheet2.png",
+      "grid": 3,
+      "top": 413,
+      "bottom": 825,
+      "fit": [
+        1,
+        1,
+        0,
+        3
+      ]
+    },
+    {
+      "id": "honeycomb",
+      "tile": 5,
+      "source": "Editor/Illustrations/Sheet2.png",
+      "grid": 3,
+      "top": 413,
+      "bottom": 825
+    }
+  ]
+}

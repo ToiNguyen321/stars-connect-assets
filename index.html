@@ -1,1 +1,72 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101326"><meta name="description" content="Stars Connect — discover constellations, connect stars and explore the universe."><title>Stars Connect</title><link rel="stylesheet" href="website/style.css"><script defer src="website/app.js"></script></head><body><header><a class="brand" href="#">✧ STARS CONNECT</a><nav><a href="#download">Download</a><a href="#library">Library</a></nav></header><main><section class="hero"><canvas id="sky" aria-hidden="true"></canvas><div class="intro"><small> A JOURNEY THROUGH LIGHT </small><h1>Connect the stars.<br>Discover the universe.</h1><p>Find patterns in the night sky, bring constellations to life and explore a world of light.</p><a class="cta" href="#download">Get the game</a></div></section><section id="download"><h2>Begin your journey</h2><p id="status" role="status">Checking release information…</p><div id="downloads" class="tiles"></div><a href="https://github.com/ToiNguyen321/stars-connect-assets/releases">Release archive ↗</a></section><section id="library"><h2>Content library</h2><p>Versioned game content, delivered in lightweight packages.</p><div class="tiles"><a class="tile" href="manifests/assets.json">Assets <span>Models · audio · effects</span></a><a class="tile" href="manifests/maps.json">Maps <span>Campaign · daily · events</span></a><a class="tile" href="manifests/artworks.json">Artworks <span>Procedural geometry</span></a><a class="tile" href="manifests/gallery.json">Gallery <span>Official screenshots</span></a></div></section><section><h2>Game gallery</h2><div id="gallery" class="tiles"></div></section></main><footer>Stars Connect · <a href="https://github.com/ToiNguyen321/stars-connect-assets">GitHub</a></footer></body></html>
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07132f">
+<meta name="description" content="Nối sao bằng một nét, mở khóa 60 bức tranh trong Stars Connect. Tải game và khám phá kho tài nguyên.">
+<title>Stars Connect · Nối sao một nét</title>
+<link rel="icon" href="website/icon.svg">
+<link rel="stylesheet" href="website/style.css">
+<script defer src="website/catalog.js"></script>
+<script defer src="website/app.js"></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="star" viewBox="0 0 40 40"><path d="M20 2 31 35 2 15h36L9 35Z"/><g fill="currentColor" stroke="none"><circle cx="2" cy="15" r="2.6"/><circle cx="38" cy="15" r="2.6"/><circle cx="9" cy="35" r="2.6"/><circle cx="31" cy="35" r="2.6"/><path d="M20 -3Q21 2 26 3Q21 4 20 10Q19 4 14 3Q19 2 20 -3"/></g></symbol>
+</svg>
+<main>
+<section class="hero" id="home">
+<canvas aria-hidden="true"></canvas>
+<header class="wrap">
+<a class="brand" href="#home"><svg><use href="#star"/></svg>Stars Connect</a>
+<nav id="navigation"><a href="#home">Trang chủ</a><a href="#guide">Cách chơi</a><a href="#gallery">Thư viện</a><a href="#assets">Kho asset</a></nav>
+<a class="outline" href="#download"><svg><use href="#down"/></svg>Tải game</a>
+<button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation">☰</button>
+</header>
+<div class="intro wrap">
+<div class="copy">
+<div class="label"><i>✦</i> Game giải đố một nét</div>
+<h1>Stars<br><span>Connect</span></h1>
+<p>Nối những vì sao bằng một nét vẽ duy nhất.<br>Khám phá 60 bức tranh ẩn giữa bầu trời đêm.</p>
+<div class="actions"><a class="primary" href="#download"><svg><use href="#down"/></svg>Tải game ngay</a>
+<a href="#guide"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z" fill="currentColor" stroke="none"/></svg>Cách chơi</a></div>
+</div>
+<div class="art"><img src="content/v1/assets/StellarWhale.png" alt="Cá voi ánh sao" fetchpriority="high"></div>
+</div>
+<a class="scroll" href="#guide" aria-label="Xem cách chơi"><svg><use href="#arrow"/></svg></a>
+</section>
+<section class="wrap block guide" id="guide">
+<img loading="lazy" src="content/v1/assets/CelestialButterfly.png" alt="Bướm ánh sáng">
+<div><div class="label">✦ Cách chơi</div><h2>Một nét nối sao</h2>
+<ol><li>Chọn một ngôi sao làm điểm bắt đầu.</li><li>Kéo qua các sao để đi hết các đoạn. Mỗi đoạn chỉ được đi một lần.</li><li>Nếu gặp đường cụt, dùng Hoàn tác để quay lại ngã rẽ. Nối đủ các đoạn để mở khóa bức tranh.</li></ol></div>
+</section>
+<section class="wrap block" id="gallery">
+<div class="label">✦ Thư viện</div><h2>Hành trình qua 60 màn</h2>
+<div class="controls"><button id="back" aria-label="Ảnh trước"><svg><use href="#arrow"/></svg></button><span id="count" aria-live="polite"></span><button id="next" aria-label="Ảnh sau"><svg><use href="#arrow"/></svg></button></div>
+<div id="pictures"></div>
+</section>
+<section class="wrap block" id="download">
+<div class="label">✦ Phiên bản 0.1.0</div><h2>Tải Stars Connect</h2>
+<p>Chơi ngoại tuyến trên điện thoại và máy tính. Hỗ trợ tiếng Việt và tiếng Anh.</p>
+<div class="platforms">
+<a download href="downloads/Stars-Connect-Android.apk">Android ARM64<small>APK · 46 MB</small></a>
+<a download href="downloads/Stars-Connect-Windows-x64.zip">Windows x64<small>ZIP · 42 MB</small></a>
+<a download href="downloads/Stars-Connect-macOS.zip">macOS ARM64<small>ZIP · 34 MB</small></a>
+<a id="ios" download href="downloads/Stars-Connect-iOS-Xcode.zip">iOS<small>Xcode Workspace · 265 MB</small></a>
+</div>
+<p class="note">Bản iOS là dự án Xcode. Giải nén trên macOS và mở Unity-iPhone.xcworkspace để biên dịch.</p>
+</section>
+<section class="wrap block" id="assets">
+<div class="label">✦ Dành cho nhà phát triển</div><h2>Kho asset</h2>
+<div class="filters"><select aria-label="Nhóm tài nguyên"><option value="assets">Hình ảnh</option><option value="maps">Dữ liệu màn</option><option value="artworks">Gói tranh</option><option value="gallery">Ảnh chụp</option></select>
+<input type="search" placeholder="Tìm tên tệp hoặc màn…" aria-label="Tìm tài nguyên"><a id="bundle" download>Tải cả nhóm (ZIP) ↓</a><a id="manifest" download>Tải manifest ↓</a></div>
+<div id="files"></div><button id="more">Xem thêm</button>
+</section>
+</main>
+<footer class="wrap"><a class="brand" href="#home"><svg><use href="#star"/></svg>Stars Connect</a><a href="https://github.com/ToiNguyen321/stars-connect-assets">GitHub ↗</a></footer>
+<dialog><button aria-label="Đóng">×</button><img alt=""><p></p></dialog>
+</body>
+</html>

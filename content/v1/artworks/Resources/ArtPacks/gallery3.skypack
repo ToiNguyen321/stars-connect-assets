@@ -1,0 +1,44 @@
+{
+  "pictures": [
+    {
+      "id": "whale",
+      "tile": 6,
+      "source": "Editor/Illustrations/Sheet2.png",
+      "grid": 3,
+      "top": 825,
+      "bottom": 1254
+    },
+    {
+      "id": "rocket",
+      "tile": 7,
+      "source": "Editor/Illustrations/Sheet2.png",
+      "grid": 3,
+      "top": 825,
+      "bottom": 1254
+    },
+    {
+      "id": "penguin",
+      "tile": 8,
+      "source": "Editor/Illustrations/Sheet2.png",
+      "grid": 3,
+      "top": 825,
+      "bottom": 1254
+    },
+    {
+      "id": "umbrella",
+      "tile": 0,
+      "source": "Editor/Illustrations/Sheet3.png",
+      "grid": 3,
+      "top": 0,
+      "bottom": 418
+    },
+    {
+      "id": "phoenix",
+      "tile": 1,
+      "source": "Editor/Illustrations/Sheet3.png",
+      "grid": 3,
+      "top": 0,
+      "bottom": 418
+    }
+  ]
+}

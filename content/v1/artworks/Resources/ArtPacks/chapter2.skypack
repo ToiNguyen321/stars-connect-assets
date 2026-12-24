@@ -1,0 +1,34 @@
+{
+  "pictures": [
+    {
+      "id": "bird",
+      "source": "Resources/Sky/Art.png",
+      "grid": 4,
+      "tile": 5
+    },
+    {
+      "id": "hat",
+      "source": "Resources/Sky/Art.png",
+      "grid": 4,
+      "tile": 6
+    },
+    {
+      "id": "dress",
+      "source": "Resources/Sky/Art.png",
+      "grid": 4,
+      "tile": 7
+    },
+    {
+      "id": "drum",
+      "source": "Editor/Details.png",
+      "grid": 2,
+      "tile": 1
+    },
+    {
+      "id": "zither",
+      "source": "Resources/Sky/Art.png",
+      "grid": 4,
+      "tile": 9
+    }
+  ]
+}

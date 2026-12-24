@@ -1,5 +1,192 @@
 {
   "schemaVersion": 1,
-  "revision": 0,
-  "items": []
+  "revision": 1,
+  "bundle": {
+    "path": "content/v1/artworks.zip",
+    "bytes": 19945388,
+    "sha256": "7fddec87cdbe8d68d959906342da436668c90c5ef0bdd486e04d648f6e8d5eef"
+  },
+  "items": [
+    {
+      "id": "artworks/Editor/Details.png",
+      "version": 1,
+      "dependencies": [],
+      "path": "content/v1/artworks/Editor/Details.png",
+      "bytes": 2352457,
+      "sha256": "70dd21cb9adcaff3d65df1024b0ae90a56fa54292265d2296854a19ca2ec95af"
+    },
+    {
+      "id": "artworks/Editor/Illustrations/Flag.jpg",
+      "version": 1,
+      "dependencies": [],
+      "path": "content/v1/artworks/Editor/Illustrations/Flag.jpg",
+      "bytes": 5212221,
+      "sha256": "d90e15dfc1a9a157a0f75111f976523f86f0523ad1d751626dd67bd04636dfd6"
+    },
+    {
+      "id": "artworks/Editor/Illustrations/Sheet0.png",
+      "version": 1,
+      "dependencies": [],
+      "path": "content/v1/artworks/Editor/Illustrations/Sheet0.png",
+      "bytes": 2179789,
+      "sha256": "ff135a237a70083d14cc598aeeebeebd351ef3bc46777d0afaf18fe15a4a0923"
+    },
+    {
+      "id": "artworks/Editor/Illustrations/Sheet1.png",
+      "version": 1,
+      "dependencies": [],
+      "path": "content/v1/artworks/Editor/Illustrations/Sheet1.png",
+      "bytes": 1857389,
+      "sha256": "84a830c32f29a87e975299ff7012ddb0a6d302e017cd8ac493e93908516255f9"
+    },
+    {
+      "id": "artworks/Editor/Illustrations/Sheet2.png",
+      "version": 1,
+      "dependencies": [],
+      "path": "content/v1/artworks/Editor/Illustrations/Sheet2.png",
+      "bytes": 2196836,
+      "sha256": "50654ab1a5df35bb1a0b42e7402ae813f6a578979fddf36f474d5911286b1550"
+    },
+    {
+      "id": "artworks/Editor/Illustrations/Sheet3.png",
+      "version": 1,
+      "dependencies": [],
+      "path": "content/v1/artworks/Editor/Illustrations/Sheet3.png",
+      "bytes": 2422459,
+      "sha256": "128da8dd5684b2d9ef80daf9ffb0266dd2ada95df9118306ba2a3eeb15bef7e7"
+    },
+    {
+      "id": "artworks/Editor/Illustrations/Sheet4.png",
+      "version": 1,
+      "dependencies": [],
+      "path": "content/v1/artworks/Editor/Illustrations/Sheet4.png",
+      "bytes": 2386470,
+      "sha256": "52a5fd56e756b5255aedd34613f42ddc6e868e9b76a2dd48fd52ce789fb51547"
+    },
+    {
+      "id": "artworks/Resources/Sky/Art.png",
+      "version": 1,
+      "dependencies": [],
+      "path": "content/v1/artworks/Resources/Sky/Art.png",
+      "bytes": 2149679,
+      "sha256": "aad08e91fe7864b5c5dfb71db6b2f1cc192b8b886a7146890bd1cbf0fc9d6887"
+    },
+    {
+      "id": "artworks/Resources/ArtPacks/begin.skypack",
+      "version": 1,
+      "dependencies": [
+        "artworks/Editor/Illustrations/Flag.jpg",
+        "artworks/Editor/Illustrations/Sheet0.png"
+      ],
+      "path": "content/v1/artworks/Resources/ArtPacks/begin.skypack",
+      "bytes": 1591,
+      "sha256": "71adb769bdf78d04bf2606504c142cad9e277c9b065cf1e6a52d8e6e63bd3aa2"
+    },
+    {
+      "id": "artworks/Resources/ArtPacks/bloom.skypack",
+      "version": 1,
+      "dependencies": [
+        "artworks/Editor/Illustrations/Sheet1.png"
+      ],
+      "path": "content/v1/artworks/Resources/ArtPacks/bloom.skypack",
+      "bytes": 945,
+      "sha256": "4db7b19e866612cd27cae319790576ce1d1eaa42ad3a168c4739da7d8a552878"
+    },
+    {
+      "id": "artworks/Resources/ArtPacks/chapter1.skypack",
+      "version": 1,
+      "dependencies": [
+        "artworks/Editor/Details.png",
+        "artworks/Resources/Sky/Art.png"
+      ],
+      "path": "content/v1/artworks/Resources/ArtPacks/chapter1.skypack",
+      "bytes": 558,
+      "sha256": "fca39b0b859bce17985ce607da88a672afacb2c343c18224a8a5ab53769a7f2b"
+    },
+    {
+      "id": "artworks/Resources/ArtPacks/chapter2.skypack",
+      "version": 1,
+      "dependencies": [
+        "artworks/Editor/Details.png",
+        "artworks/Resources/Sky/Art.png"
+      ],
+      "path": "content/v1/artworks/Resources/ArtPacks/chapter2.skypack",
+      "bytes": 557,
+      "sha256": "cb2cb6299827e7c1ebb57a34d767285b4f8ffba244a7231025dbe7741f2817b9"
+    },
+    {
+      "id": "artworks/Resources/ArtPacks/chapter3.skypack",
+      "version": 1,
+      "dependencies": [
+        "artworks/Editor/Illustrations/Sheet4.png",
+        "artworks/Resources/Sky/Art.png"
+      ],
+      "path": "content/v1/artworks/Resources/ArtPacks/chapter3.skypack",
+      "bytes": 682,
+      "sha256": "498e720d7b0a0131da41d83fbb39a9d8eb7b0284b54af5b6365b91a4c76eff33"
+    },
+    {
+      "id": "artworks/Resources/ArtPacks/gallery1.skypack",
+      "version": 1,
+      "dependencies": [
+        "artworks/Editor/Illustrations/Sheet1.png",
+        "artworks/Editor/Illustrations/Sheet2.png"
+      ],
+      "path": "content/v1/artworks/Resources/ArtPacks/gallery1.skypack",
+      "bytes": 823,
+      "sha256": "f504d0c4f92f165727cb2e52d5ebb0b91fde7596ed5bb9db82075b6d7ff3cf74"
+    },
+    {
+      "id": "artworks/Resources/ArtPacks/gallery2.skypack",
+      "version": 1,
+      "dependencies": [
+        "artworks/Editor/Illustrations/Sheet2.png"
+      ],
+      "path": "content/v1/artworks/Resources/ArtPacks/gallery2.skypack",
+      "bytes": 1018,
+      "sha256": "1501fad9a407c6d9fc2f1768117469c0a1d261534be83f57755d2b18c247eb89"
+    },
+    {
+      "id": "artworks/Resources/ArtPacks/gallery3.skypack",
+      "version": 1,
+      "dependencies": [
+        "artworks/Editor/Illustrations/Sheet2.png",
+        "artworks/Editor/Illustrations/Sheet3.png"
+      ],
+      "path": "content/v1/artworks/Resources/ArtPacks/gallery3.skypack",
+      "bytes": 815,
+      "sha256": "18609258edd3d9d950196669482849a79d4ff550a47699387543e72c1f7b7c93"
+    },
+    {
+      "id": "artworks/Resources/ArtPacks/gallery4.skypack",
+      "version": 1,
+      "dependencies": [
+        "artworks/Editor/Illustrations/Sheet3.png"
+      ],
+      "path": "content/v1/artworks/Resources/ArtPacks/gallery4.skypack",
+      "bytes": 1022,
+      "sha256": "e1dee7c55b139880a761f694da17bd926ee4e201e5d2b55e105563f01d51af78"
+    },
+    {
+      "id": "artworks/Resources/ArtPacks/gallery5.skypack",
+      "version": 1,
+      "dependencies": [
+        "artworks/Editor/Illustrations/Sheet3.png",
+        "artworks/Editor/Illustrations/Sheet4.png"
+      ],
+      "path": "content/v1/artworks/Resources/ArtPacks/gallery5.skypack",
+      "bytes": 879,
+      "sha256": "bac31dd5b6aebc4b57e188d739a9174712564128082d143016f2d0e44d80eb23"
+    },
+    {
+      "id": "artworks/Resources/ArtPacks/gallery6.skypack",
+      "version": 1,
+      "dependencies": [
+        "artworks/Editor/Illustrations/Sheet4.png"
+      ],
+      "path": "content/v1/artworks/Resources/ArtPacks/gallery6.skypack",
+      "bytes": 955,
+      "sha256": "7bd7215fded0aea3e63da38710d689cbeb9d0935580b79b58976b72aabdf1770"
+    }
+  ]
 }

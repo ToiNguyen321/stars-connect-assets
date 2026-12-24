@@ -1,5 +1,75 @@
 {
   "schemaVersion": 1,
-  "revision": 0,
-  "items": []
+  "revision": 1,
+  "bundle": {
+    "path": "content/v1/assets.zip",
+    "bytes": 12449647,
+    "sha256": "621b82aaecea77fc9b136c2ad9a19d0e056e2108ec122a4c446df6d504b0565d"
+  },
+  "items": [
+    {
+      "id": "assets/Sky0.png",
+      "version": 1,
+      "dependencies": [],
+      "path": "content/v1/assets/Sky0.png",
+      "bytes": 1786962,
+      "sha256": "5013f93b9769d91fe1833149514899c3dae8e2666b4b458bfc34bd08f101d256"
+    },
+    {
+      "id": "assets/Sky1.png",
+      "version": 1,
+      "dependencies": [],
+      "path": "content/v1/assets/Sky1.png",
+      "bytes": 2139631,
+      "sha256": "1019fe7d32db0644e8c14de2c0317408881b804a72f4322bdac2adb4c01a5300"
+    },
+    {
+      "id": "assets/Sky2.png",
+      "version": 1,
+      "dependencies": [],
+      "path": "content/v1/assets/Sky2.png",
+      "bytes": 2002259,
+      "sha256": "266b0b451312edc34e09ba3d547f26938e5431f63384861ccf931c5d43cdee3a"
+    },
+    {
+      "id": "assets/Sky3.png",
+      "version": 1,
+      "dependencies": [],
+      "path": "content/v1/assets/Sky3.png",
+      "bytes": 2066891,
+      "sha256": "f9c5e6b3d82d020a958a9cecda0048ae3ab6ea992b10187afd97300bbad326e1"
+    },
+    {
+      "id": "assets/Collection.png",
+      "version": 1,
+      "dependencies": [],
+      "path": "content/v1/assets/Collection.png",
+      "bytes": 1221964,
+      "sha256": "7e8fe618282f3489d505413292e5d33a7af034fb206c7a128e17c3af32e13382"
+    },
+    {
+      "id": "assets/StellarWhale.png",
+      "version": 1,
+      "dependencies": [],
+      "path": "content/v1/assets/StellarWhale.png",
+      "bytes": 1333008,
+      "sha256": "3898b0decca942fe7fc5c479a76e13f2fcac3d9269cf99222f5abd13d75bf2b6"
+    },
+    {
+      "id": "assets/Dawn.png",
+      "version": 1,
+      "dependencies": [],
+      "path": "content/v1/assets/Dawn.png",
+      "bytes": 1596693,
+      "sha256": "e47811a44f3f7a7eda33dbb24fede4d2e310732037ae2c0c2320853aff27022f"
+    },
+    {
+      "id": "assets/CelestialButterfly.png",
+      "version": 1,
+      "dependencies": [],
+      "path": "content/v1/assets/CelestialButterfly.png",
+      "bytes": 1282177,
+      "sha256": "8dfd64862c5a49cf8d284b54eb3d01783596f314bddebe14e9714765083c406b"
+    }
+  ]
 }

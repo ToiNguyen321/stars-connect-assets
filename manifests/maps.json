@@ -1,5 +1,72 @@
 {
   "schemaVersion": 1,
-  "revision": 0,
-  "items": []
+  "revision": 1,
+  "bundle": {
+    "path": "content/v1/maps.zip",
+    "bytes": 63548,
+    "sha256": "28ce42edf5d100ee928a5cff91ba2d7dce0380bba922ecd2b001510468689957"
+  },
+  "items": [
+    {
+      "id": "maps/begin.json",
+      "version": 1,
+      "dependencies": [],
+      "path": "content/v1/maps/begin.json",
+      "bytes": 48248,
+      "sha256": "d9e9effd63ae8428d065dda7ac0fbab57cf4bc3ef74b22b247bea3c18205f7bd"
+    },
+    {
+      "id": "maps/viet.json",
+      "version": 1,
+      "dependencies": [],
+      "path": "content/v1/maps/viet.json",
+      "bytes": 93856,
+      "sha256": "8fef0c747dbbf0229c3484fa064069a2d820f51dd8dc30d5529f3427ffafcd26"
+    },
+    {
+      "id": "maps/orbit.json",
+      "version": 1,
+      "dependencies": [],
+      "path": "content/v1/maps/orbit.json",
+      "bytes": 41266,
+      "sha256": "c40c7fa24a2632662f8d5d2c23bff0cdb50a5f86053901783dcb83b38bae7d4e"
+    },
+    {
+      "id": "maps/bloom.json",
+      "version": 1,
+      "dependencies": [],
+      "path": "content/v1/maps/bloom.json",
+      "bytes": 397584,
+      "sha256": "fa63c81b47b019775297522aa7dbe427d4c986a100a59c7899fae9c7af890d42"
+    },
+    {
+      "id": "maps/catalog.json",
+      "version": 1,
+      "dependencies": [
+        "maps/begin.json",
+        "maps/viet.json",
+        "maps/orbit.json",
+        "maps/bloom.json"
+      ],
+      "path": "content/v1/maps/catalog.json",
+      "bytes": 1677,
+      "sha256": "4b92f450e800c44d12425e924aa783304f796ac40cfef94d70cd9346e1397b3c"
+    },
+    {
+      "id": "maps/PracticeHourglass.json",
+      "version": 1,
+      "dependencies": [],
+      "path": "content/v1/maps/PracticeHourglass.json",
+      "bytes": 1731,
+      "sha256": "c491778257451eddba7cf1e68066f9db3863eff3b3f9c87941687b54634d93f3"
+    },
+    {
+      "id": "maps/PracticeKite.json",
+      "version": 1,
+      "dependencies": [],
+      "path": "content/v1/maps/PracticeKite.json",
+      "bytes": 1540,
+      "sha256": "29bcd0f6a773394fc10efc47dc06a3c2d2ce715e6059e4a167084c3f0e1bedc7"
+    }
+  ]
 }

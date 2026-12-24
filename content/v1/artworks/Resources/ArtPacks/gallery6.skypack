@@ -1,0 +1,56 @@
+{
+  "pictures": [
+    {
+      "id": "squid",
+      "tile": 3,
+      "source": "Editor/Illustrations/Sheet4.png",
+      "grid": 3,
+      "top": 405,
+      "bottom": 823,
+      "fit": [
+        -1,
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "windmill",
+      "tile": 4,
+      "source": "Editor/Illustrations/Sheet4.png",
+      "grid": 3,
+      "top": 405,
+      "bottom": 823
+    },
+    {
+      "id": "tulip",
+      "tile": 5,
+      "source": "Editor/Illustrations/Sheet4.png",
+      "grid": 3,
+      "top": 405,
+      "bottom": 823
+    },
+    {
+      "id": "dragonfly",
+      "tile": 6,
+      "source": "Editor/Illustrations/Sheet4.png",
+      "grid": 3,
+      "top": 823,
+      "bottom": 1254,
+      "fit": [
+        1,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "nautilus",
+      "tile": 7,
+      "source": "Editor/Illustrations/Sheet4.png",
+      "grid": 3,
+      "top": 823,
+      "bottom": 1254
+    }
+  ]
+}

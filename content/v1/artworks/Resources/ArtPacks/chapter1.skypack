@@ -1,0 +1,34 @@
+{
+  "pictures": [
+    {
+      "id": "lotus",
+      "source": "Editor/Details.png",
+      "grid": 2,
+      "tile": 0
+    },
+    {
+      "id": "bamboo",
+      "source": "Resources/Sky/Art.png",
+      "grid": 4,
+      "tile": 1
+    },
+    {
+      "id": "mountain",
+      "source": "Resources/Sky/Art.png",
+      "grid": 4,
+      "tile": 2
+    },
+    {
+      "id": "cave",
+      "source": "Resources/Sky/Art.png",
+      "grid": 4,
+      "tile": 3
+    },
+    {
+      "id": "bay",
+      "source": "Editor/Details.png",
+      "grid": 2,
+      "tile": 2
+    }
+  ]
+}

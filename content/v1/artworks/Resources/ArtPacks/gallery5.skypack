@@ -1,0 +1,50 @@
+{
+  "pictures": [
+    {
+      "id": "jelly",
+      "tile": 7,
+      "source": "Editor/Illustrations/Sheet3.png",
+      "grid": 3,
+      "top": 818,
+      "bottom": 1254
+    },
+    {
+      "id": "hourglass",
+      "tile": 8,
+      "source": "Editor/Illustrations/Sheet3.png",
+      "grid": 3,
+      "top": 818,
+      "bottom": 1254
+    },
+    {
+      "id": "maple",
+      "tile": 0,
+      "source": "Editor/Illustrations/Sheet4.png",
+      "grid": 3,
+      "top": 0,
+      "bottom": 405,
+      "fit": [
+        1,
+        0,
+        3,
+        -4
+      ]
+    },
+    {
+      "id": "anchor",
+      "tile": 1,
+      "source": "Editor/Illustrations/Sheet4.png",
+      "grid": 3,
+      "top": 0,
+      "bottom": 405
+    },
+    {
+      "id": "peacock",
+      "tile": 2,
+      "source": "Editor/Illustrations/Sheet4.png",
+      "grid": 3,
+      "top": 0,
+      "bottom": 405
+    }
+  ]
+}

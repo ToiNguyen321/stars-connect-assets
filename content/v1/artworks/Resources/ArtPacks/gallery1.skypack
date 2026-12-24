@@ -1,0 +1,44 @@
+{
+  "pictures": [
+    {
+      "id": "sailboat",
+      "tile": 5,
+      "source": "Editor/Illustrations/Sheet1.png",
+      "grid": 3,
+      "top": 398,
+      "bottom": 780
+    },
+    {
+      "id": "flyingfish",
+      "tile": 6,
+      "source": "Editor/Illustrations/Sheet1.png",
+      "grid": 3,
+      "top": 780,
+      "bottom": 1254
+    },
+    {
+      "id": "apple",
+      "tile": 7,
+      "source": "Editor/Illustrations/Sheet1.png",
+      "grid": 3,
+      "top": 780,
+      "bottom": 1254
+    },
+    {
+      "id": "pyramid",
+      "tile": 8,
+      "source": "Editor/Illustrations/Sheet1.png",
+      "grid": 3,
+      "top": 780,
+      "bottom": 1254
+    },
+    {
+      "id": "butterfly",
+      "tile": 0,
+      "source": "Editor/Illustrations/Sheet2.png",
+      "grid": 3,
+      "top": 0,
+      "bottom": 413
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "manifest": {
+    "schemaVersion": 1,
+    "version": 1,
+    "packId": "practice",
+    "roots": [
+      "hourglass"
+    ],
+    "dependencies": []
+  },
+  "nodes": [
+    {
+      "id": "hourglass",
+      "shapeId": "hourglass",
+      "knowledgeId": "hourglass",
+      "parentId": "",
+      "localPosition": [
+        0,
+        0
+      ],
+      "localScale": 1,
+      "kind": "puzzle",
+      "children": [],
+      "requiredChildIds": []
+    }
+  ],
+  "shapes": [
+    {
+      "id": "hourglass",
+      "artworkKey": "42",
+      "artPack": "gallery5",
+      "vertices": [
+        {
+          "id": "0",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "1",
+          "x": -0.54,
+          "y": 0.69
+        },
+        {
+          "id": "2",
+          "x": 0,
+          "y": 0.69
+        },
+        {
+          "id": "3",
+          "x": 0.54,
+          "y": 0.69
+        },
+        {
+          "id": "4",
+          "x": -0.54,
+          "y": -0.69
+        },
+        {
+          "id": "5",
+          "x": 0,
+          "y": -0.69
+        },
+        {
+          "id": "6",
+          "x": 0.54,
+          "y": -0.69
+        }
+      ],
+      "edges": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "1",
+          "2"
+        ],
+        [
+          "2",
+          "3"
+        ],
+        [
+          "3",
+          "0"
+        ],
+        [
+          "0",
+          "4"
+        ],
+        [
+          "4",
+          "5"
+        ],
+        [
+          "5",
+          "6"
+        ],
+        [
+          "6",
+          "0"
+        ]
+      ],
+      "anchors": []
+    }
+  ],
+  "knowledge": [
+    {
+      "id": "hourglass",
+      "title": "Đồng hồ cát",
+      "titleEn": "Hourglass"
+    }
+  ]
+}

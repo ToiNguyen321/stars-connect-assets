@@ -1,0 +1,100 @@
+{
+  "manifest": {
+    "schemaVersion": 1,
+    "version": 1,
+    "packId": "practice",
+    "roots": [
+      "windkite"
+    ],
+    "dependencies": []
+  },
+  "nodes": [
+    {
+      "id": "windkite",
+      "shapeId": "windkite",
+      "knowledgeId": "windkite",
+      "parentId": "",
+      "localPosition": [
+        0,
+        0
+      ],
+      "localScale": 1,
+      "kind": "puzzle",
+      "children": [],
+      "requiredChildIds": []
+    }
+  ],
+  "shapes": [
+    {
+      "id": "windkite",
+      "artworkKey": "36",
+      "artPack": "gallery4",
+      "vertices": [
+        {
+          "id": "0",
+          "x": 0,
+          "y": -0.34
+        },
+        {
+          "id": "1",
+          "x": -0.675,
+          "y": 0.45
+        },
+        {
+          "id": "2",
+          "x": 0,
+          "y": 0.92
+        },
+        {
+          "id": "3",
+          "x": 0.675,
+          "y": 0.45
+        },
+        {
+          "id": "4",
+          "x": 0.38,
+          "y": -0.57
+        },
+        {
+          "id": "5",
+          "x": -0.11,
+          "y": -0.88
+        }
+      ],
+      "edges": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "1",
+          "2"
+        ],
+        [
+          "2",
+          "3"
+        ],
+        [
+          "3",
+          "0"
+        ],
+        [
+          "0",
+          "4"
+        ],
+        [
+          "4",
+          "5"
+        ]
+      ],
+      "anchors": []
+    }
+  ],
+  "knowledge": [
+    {
+      "id": "windkite",
+      "title": "Cánh diều",
+      "titleEn": "Kite"
+    }
+  ]
+}

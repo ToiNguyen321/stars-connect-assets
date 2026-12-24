@@ -7,9 +7,11 @@
 <meta name="description" content="Nối sao bằng một nét, mở khóa 60 bức tranh trong Stars Connect. Tải game và chơi ngoại tuyến.">
 <title>Stars Connect · Nối sao một nét</title>
 <link rel="icon" href="website/icon.svg">
-<link rel="stylesheet" href="website/style.css?v=3">
+<link rel="stylesheet" href="website/style.css?v=4">
 <script defer src="website/gallery.js"></script>
-<script defer src="website/app.js?v=3"></script>
+<script defer src="website/app.js?v=4"></script>
+<script defer src="website/sky.js"></script>
+<script defer src="website/play.js"></script>
 </head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -19,45 +21,61 @@
 </svg>
 <main>
 <section class="hero" id="home">
-<canvas aria-hidden="true"></canvas>
+<canvas id="sky" aria-hidden="true"></canvas><canvas id="orbit" aria-hidden="true"></canvas>
 <header class="wrap">
 <a class="brand" href="#home"><svg><use href="#star"/></svg>Stars Connect</a>
-<nav id="navigation"><a href="#home">Trang chủ</a><a href="#guide">Cách chơi</a><a href="#gallery">Thư viện</a></nav>
+<nav id="navigation"><a href="#home">Trang chủ</a><a href="#guide">Chơi thử</a><a href="#gallery">Các màn chơi</a></nav>
 <a class="outline" href="#download"><svg><use href="#down"/></svg>Tải game</a>
 <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation">☰</button>
 </header>
 <div class="intro wrap">
 <div class="copy">
-<div class="label"><i>✦</i> Game giải đố một nét</div>
+<div class="label"><i>✦</i> Giải đố dưới trời sao</div>
 <h1>Stars<br><span>Connect</span></h1>
-<p>Nối những vì sao bằng một nét vẽ duy nhất.<br>Khám phá 60 bức tranh ẩn giữa bầu trời đêm.</p>
-<div class="actions"><a class="primary" href="#download"><svg><use href="#down"/></svg>Tải game ngay</a>
-<a href="#guide"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z" fill="currentColor" stroke="none"/></svg>Cách chơi</a></div>
+<p>Nối các vì sao bằng một nét vẽ.<br>Thắp sáng từng bức tranh qua 60 màn chơi.</p>
+<div class="actions"><a class="primary" href="#download"><svg><use href="#down"/></svg>Tải game</a>
+<a href="#guide"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z" fill="currentColor" stroke="none"/></svg>Chơi thử</a></div>
 </div>
 <div class="art"><img src="content/v1/assets/StellarWhale.png" alt="Cá voi ánh sao" fetchpriority="high"></div>
 </div>
+<button id="motion" aria-label="Tạm dừng chuyển động" title="Tạm dừng chuyển động">Ⅱ</button>
 <a class="scroll" href="#guide" aria-label="Xem cách chơi"><svg><use href="#arrow"/></svg></a>
 </section>
 <section class="wrap block guide" id="guide">
-<img loading="lazy" src="content/v1/assets/CelestialButterfly.png" alt="Bướm ánh sáng">
-<div><div class="label">✦ Cách chơi</div><h2>Một nét nối sao</h2>
-<ol><li>Chọn một ngôi sao làm điểm bắt đầu.</li><li>Kéo qua các sao để đi hết các đoạn. Mỗi đoạn chỉ được đi một lần.</li><li>Nếu gặp đường cụt, dùng Hoàn tác để quay lại ngã rẽ. Nối đủ các đoạn để mở khóa bức tranh.</li></ol></div>
+<div class="rules">
+<div class="label">✦ Chơi thử</div><h2>Vẽ chiếc đồng hồ cát</h2>
+<p>Chọn một ngôi sao rồi kéo đến sao kế bên. Hãy thắp sáng cả 8 đoạn mà không đi lại đoạn nào.</p>
+<p>Bạn có thể đi qua ngôi sao ở giữa nhiều lần. Nếu gặp đường cụt, hãy lùi một bước và thử hướng khác.</p>
+</div>
+<div class="demo">
+<div id="board" role="group" aria-label="Nối sao hình đồng hồ cát">
+<svg viewBox="0 0 100 100" aria-hidden="true"></svg>
+</div>
+<div id="hint" role="status">Chạm vào một ngôi sao để bắt đầu</div>
+<div class="tools"><button id="undo" disabled>↶ Lùi một bước</button><button id="reset">Chơi lại</button></div>
+</div>
 </section>
 <section class="wrap block" id="gallery">
-<div class="label">✦ Thư viện</div><h2>Hành trình qua 60 màn</h2>
+<div class="label">✦ Ảnh trong game</div><h2>Khám phá 60 màn chơi</h2>
 <div class="controls"><button id="back" aria-label="Ảnh trước"><svg><use href="#arrow"/></svg></button><span id="count" aria-live="polite"></span><button id="next" aria-label="Ảnh sau"><svg><use href="#arrow"/></svg></button></div>
 <div id="pictures"></div>
 </section>
 <section class="wrap block" id="download">
-<div class="label">✦ Phiên bản 0.1.0</div><h2>Tải Stars Connect</h2>
-<p>Chơi ngoại tuyến trên điện thoại và máy tính. Hỗ trợ tiếng Việt và tiếng Anh.</p>
+<div class="label">✦ Chơi ngoại tuyến</div><h2>Tải Stars Connect</h2>
+<p>Chọn thiết bị của bạn. Sau khi cài đặt, bạn có thể chơi cả 60 màn mà không cần mạng.</p>
+<div id="device"></div>
 <div class="platforms">
-<a download href="downloads/Stars-Connect-Android.apk">Android ARM64<small>APK · 46 MB</small></a>
-<a download href="downloads/Stars-Connect-Windows-x64.zip">Windows x64<small>ZIP · 42 MB</small></a>
-<a download href="downloads/Stars-Connect-macOS.zip">macOS ARM64<small>ZIP · 34 MB</small></a>
+<a data-device="Android" download href="downloads/Stars-Connect-Android.apk">Tải cho Android<small>Điện thoại 64 bit · 46 MB</small></a>
+<a data-device="Windows" download href="downloads/Stars-Connect-Windows-x64.zip">Tải cho Windows<small>Máy tính 64 bit · 42 MB</small></a>
+<a data-device="Mac" download href="downloads/Stars-Connect-macOS.zip">Tải cho Mac<small>Chip Apple dòng M · 34 MB</small></a>
 </div>
+<details><summary>Cài đặt sau khi tải thế nào?</summary>
+<p><b>Android</b> · Mở tệp APK trong mục Tải xuống và chọn Cài đặt.</p>
+<p><b>Windows</b> · Nhấp chuột phải vào tệp ZIP, chọn Giải nén tất cả rồi mở Stars Connect trong thư mục vừa giải nén.</p>
+<p><b>Mac</b> · Nhấp đúp vào tệp ZIP rồi kéo Stars Connect vào thư mục Ứng dụng.</p>
+</details>
+<img class="butterfly" loading="lazy" alt="" src="content/v1/assets/CelestialButterfly.png">
 </section>
-
 </main>
 <footer class="wrap"><a class="brand" href="#home"><svg><use href="#star"/></svg>Stars Connect</a><a href="#home">Về đầu trang ↑</a></footer>
 <dialog><button aria-label="Đóng">×</button><img alt=""><p></p></dialog>

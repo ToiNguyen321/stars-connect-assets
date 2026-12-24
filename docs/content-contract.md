@@ -1,0 +1,2 @@
+# Content contract
+Manifest items: id, version, path (relative to site root), bytes (stored size), sha256 (hex digest), dependencies (array of IDs). Gallery items also include alt. Use immutable versioned paths. Verify checksums before activating downloaded content. Keep the last valid local manifest on network failure. Prefer procedural geometry and compressed audio/textures; use WebP for previews. Publish large builds through Releases. Empty manifests intentionally contain no invented production data. Client integration and binary upload remain separate tasks.

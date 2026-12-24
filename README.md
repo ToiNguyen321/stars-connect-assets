@@ -1,4 +1,4 @@
 # Stars Connect
-Public website and game content repository.
+Public landing page and content repository.
 
-Enable GitHub Pages from Settings > Pages > main / root. Game builds are distributed through Releases. Never commit secrets. Content manifests use relative paths and SHA-256 checksums.
+Enable GitHub Pages: Settings > Pages > Deploy from a branch > main / (root). Game builds go in Releases. See docs/content-contract.md. No production assets or download URLs are included yet.

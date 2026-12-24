@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "background": "dawn",
+  "icon": "default",
+  "android": {
+    "minimum": "0.1.0",
+    "latest": "0.1.0",
+    "url": "https://toinguyen321.github.io/stars-connect-assets/downloads/Stars-Connect-Android.apk"
+  },
+  "ios": {
+    "minimum": "0.0.0",
+    "latest": "0.0.0",
+    "url": ""
+  },
+  "windows": {
+    "minimum": "0.1.0",
+    "latest": "0.1.0",
+    "url": "https://toinguyen321.github.io/stars-connect-assets/downloads/Stars-Connect-Windows-x64.zip"
+  },
+  "macos": {
+    "minimum": "0.1.0",
+    "latest": "0.1.0",
+    "url": "https://toinguyen321.github.io/stars-connect-assets/downloads/Stars-Connect-macOS.zip"
+  }
+}

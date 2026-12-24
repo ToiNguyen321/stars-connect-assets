@@ -1,0 +1,19 @@
+# Điều khiển bản phát hành Stars Connect
+
+Game đọc [app.json](app.json) qua HTTPS khi mở màn Boot. Chỉnh tệp này trên nhánh main để thay đổi chính sách cho các bản app đã tích hợp tính năng này. Không cần thay đổi website.
+
+| Trường | Giá trị |
+| --- | --- |
+| schemaVersion | Giữ số 1 |
+| background | dawn hoặc sky0, sky1, sky2, sky3. Các ảnh đã nằm trong app |
+| icon | default hoặc orbit. Chọn biểu tượng đề xuất trong Cài đặt trên iOS và Android. Người chơi xác nhận đổi |
+| android, ios, windows, macos | Chính sách riêng cho từng nền tảng |
+| latest | Phiên bản mới nhất đang tải được, gồm ba số như 0.2.0 |
+| minimum | Phiên bản thấp nhất được chơi, nhỏ hơn hoặc bằng latest |
+| url | Liên kết HTTPS đến đúng bản phát hành |
+
+Ví dụ khi phát hành 0.2.0, giữ minimum ở 0.1.0 để người dùng 0.1.0 có thể chọn cập nhật sau. Khi bắt buộc chuyển sang 0.2.0, đặt minimum bằng 0.2.0. Bản đúng minimum vẫn chơi được. Không nâng minimum trước khi thử cài bản mới từ đúng URL trên từng hệ điều hành.
+
+Đặt cả hai phiên bản về 0.0.0 và url rỗng để tắt kiểm tra cho một nền tảng, như iOS hiện tại. iOS dùng liên kết apps.apple.com có ID ứng dụng. Android có thể dùng Google Play đúng mã ứng dụng. Các bản tải trực tiếp dùng https://toinguyen321.github.io/stars-connect-assets/downloads/ và giữ nguyên tên bản tải thích hợp.
+
+Khi lỗi mạng, game dùng cấu hình hợp lệ đã lưu. Máy chưa có cấu hình vẫn được chơi ngoại tuyến. Để gỡ yêu cầu cập nhật, hạ minimum rồi chọn Kiểm tra lại khi có mạng. GitHub Raw có thể giữ bản cũ trong bộ nhớ đệm một thời gian.

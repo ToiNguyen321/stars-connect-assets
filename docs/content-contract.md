@@ -14,4 +14,11 @@ Mỗi nhóm có `revision`, `bundle` và `items`. Cả ZIP và từng tệp có 
 
 Ví dụ lấy `manifests/maps.json`, tìm ID `maps/catalog.json`, tải tệp và các dependencies hoặc lấy toàn bộ từ `bundle.path`. Kiểm tra kích thước và SHA-256 trước khi sử dụng. Giữ phiên bản hợp lệ gần nhất nếu mạng lỗi. SHA-256 giúp phát hiện sai lệch tệp, việc xác thực nguồn phát hành cần cơ chế chữ ký riêng.
 
-Đây là dữ liệu gốc của 60 màn đi kèm game. Chưa có gói mở rộng hoặc Unity AssetBundle để cài trực tiếp trong game.
+Đây là dữ liệu gốc của 60 màn đi kèm game.
+## Gói cài qua HTTPS
+
+Thư mục `game/v1/maps/` độc lập với bộ dữ liệu gốc và ảnh trên landing page. Unity lấy tên tệp bằng số màn đầu tiên còn thiếu, kiểm tra chữ ký và thứ tự các màn trên máy trước khi cài. HTTP 404 có nghĩa là chưa có gói tiếp theo hoặc URL không đúng.
+
+Đường dẫn trong `game/v1/index.json` tính từ `game/v1/`. Mỗi mục có số màn bắt đầu, đường dẫn, dung lượng byte và SHA-256. Bản kê này phục vụ kiểm tra phát hành. Game tải trực tiếp tệp .map. Công cụ Python kiểm tra tên, kích thước, dấu SC02 và mã băm. Unity kiểm tra chữ ký và nội dung khi cài.
+
+Giữ nguyên tên và dữ liệu gói đã phát hành trong cùng kênh. Khi cần đổi bộ nội dung không tương thích, tạo phiên bản thư mục mới và cập nhật MapServer.txt của game.

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "baseLevels": 60,
+  "packs": [
+    {
+      "first": 61,
+      "path": "maps/61.map",
+      "bytes": 3794091,
+      "sha256": "7f7ad98cffd69481e85054c9c795579b9995a18167239d3e00dee9f0d24383b2"
+    }
+  ]
+}

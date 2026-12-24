@@ -10,18 +10,18 @@
   "files": {
     "android": {
       "path": "downloads/Stars-Connect-Android.apk",
-      "bytes": 48640594,
-      "sha256": "67130a9c1fc9e9bdec94ffa65271e78e32c2676e42368ccb5918410519ab4f31"
+      "bytes": 53759724,
+      "sha256": "ab6b4f0219f48e92c4ca440f790dbc98345b87d519b0b3f8ce413eeef5d68c5e"
     },
     "windows": {
       "path": "downloads/Stars-Connect-Windows-x64.zip",
-      "bytes": 44394640,
-      "sha256": "997a9acdc6fcc950ef2f8cc1cc161db7622dce24ef4f31fd9be2cca5c50f2512"
+      "bytes": 44324586,
+      "sha256": "6d3be14213ca031d78a5e3544f2233d2ac15e7a6b3bf1d2f2616bee5ea5441b4"
     },
     "macos": {
       "path": "downloads/Stars-Connect-macOS.zip",
-      "bytes": 35934583,
-      "sha256": "98cd11566164f7aa06358afa10feaf515a6c2044347bd20ec56e06f5a1ae6296"
+      "bytes": 42119350,
+      "sha256": "4667593ee4fcca40a8bcf4fa2bc64d80a917ad560fc5286b30d863daad5ca8d4"
     }
   }
 }

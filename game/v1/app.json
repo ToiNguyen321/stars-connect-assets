@@ -1,27 +1,8 @@
 {
   "schemaVersion": 1,
-  "mapDownloadsEnabled": false,
-  "disabledLevels": [],
-  "background": "dawn",
-  "icon": "default",
-  "android": {
-    "minimum": "0.0.0",
-    "latest": "0.0.0",
-    "url": ""
-  },
-  "ios": {
-    "minimum": "0.0.0",
-    "latest": "0.0.0",
-    "url": ""
-  },
-  "windows": {
-    "minimum": "0.0.0",
-    "latest": "0.0.0",
-    "url": ""
-  },
-  "macos": {
-    "minimum": "0.0.0",
-    "latest": "0.0.0",
-    "url": ""
+  "features": {
+    "mapDownload": {
+      "enabled": false
+    }
   }
 }

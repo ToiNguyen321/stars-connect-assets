@@ -1,5 +1,64 @@
-# Cấu hình tương thích bản cũ
+# Cấu hình Stars Connect
 
-**Không sửa trực tiếp app.json ở đây.** Chỉnh [v2](../v2/app.json), chạy `python3 scripts/sync_policy.py` ở gốc repo rồi kiểm tra cả hai tệp. Xem [hướng dẫn vận hành và khôi phục](../v2/README.md).
+Chỉ sửa [game/v1/app.json](app.json). Nhánh main dùng cho Release, develop cho Editor và Android Test. Không cần thêm tệp khi tăng build hoặc phiên bản app.
 
-V1 chỉ hiểu minimum và latest. Công cụ lấy recommended của v2 làm latest của v1 để một bản cập nhật im lặng không biến thành lời nhắc. Các tệp [map](maps/) và [bản kê](index.json) vẫn dùng đường dẫn hiện tại.
+Dùng `features_tmp/version-config/index.html` bên Unity hoặc sửa trực tiếp. Chạy `python3 scripts/check.py`, `python3 -B scripts/test_policy.py` và `python3 scripts/sync_maps.py --check`. Kiểm tra diff của đúng nhánh. Để khôi phục, lấy app.json từ commit đã kiểm tra của nhánh đó rồi chạy lại các bước trên.
+
+## Mặc định và ví dụ
+
+Tệp tối giản là `{"schemaVersion":1}`. Khi chưa có cấu hình hoặc không có mục phù hợp, game giữ 60 màn gốc, tiến độ, các gói hợp lệ đã cài, nền bình minh và lời chúc thành tích. Không tự tải map hay hiện lời nhắc. Các tính năng chưa được lập trình không thể bật qua tệp. Kích thước mỗi tệp tối đa 16 KiB UTF-8.
+
+Ví dụ minh họa riêng cho Android dưới đây **không phải cấu hình phát hành**. Chỉ đặt phiên bản đích khi đã thử cài từ đúng địa chỉ đó.
+
+```json
+{
+  "schemaVersion": 1,
+  "update": {
+    "android": {
+      "minimum": "0.1.0",
+      "recommended": "0.2.0",
+      "latest": "0.3.0",
+      "url": "https://danikcn.github.io/stars-connect-assets/downloads/Stars-Connect-Android.apk"
+    }
+  },
+  "features": {
+    "celebrations": { "minVersion": "0.2.0", "excludeVersions": ["0.2.5"] }
+  },
+  "limits": { "freeHint": { "default": 5, "0.2.0": 3, "1.0.0": 1 } }
+}
+```
+
+### Cập nhật ứng dụng
+
+Các khóa nền tảng là android, ios, windows và macos. So sánh từng phần số của Application.version, ví dụ 0.10.0 lớn hơn 0.9.0. Hai build có cùng Application.version cùng nhận một chính sách dù versionCode hoặc build iOS khác nhau.
+
+| Bản đang dùng | Hành vi |
+|---|---|
+| Dưới minimum | Bắt buộc cập nhật khi lấy được cấu hình mới |
+| Từ minimum đến dưới recommended | Có thể để sau |
+| Từ recommended trở lên | Không nhắc, kể cả khi latest cao hơn |
+
+Giữ minimum ≤ recommended ≤ latest. Bỏ minimum nghĩa là 0.0.0. Bỏ recommended nghĩa là bằng minimum. Bỏ latest nghĩa là bằng recommended. Chỉ muốn đổi bản mới mà không nhắc thì đặt latest và url, bỏ hai mốc còn lại. Không có bản đích thì bỏ cả mục nền tảng. Website có bản kê riêng trong manifests/version.json.
+
+Không giả định client cũ hiểu trường mới. Bản đã đóng gói trước khi đổi tài khoản GitHub có thể trỏ tới URL cũ và từ chối tên miền tải mới. Không thể sửa danh sách tên miền đã nhúng bằng JSON. Cần cài binary tương thích trước khi dựa vào force update. Không ép khi bản đích chưa thực sự tải được.
+
+### Tính năng
+
+Mỗi ID chỉ có một dòng cấu hình. Bỏ enabled để dùng mặc định của ID. minVersion tính cả mốc. excludeVersions chỉ tắt đúng các bản trong danh sách. Không có mục tương ứng thì không cần tạo ngoại lệ cho bản mới.
+
+| ID | Mặc định | Phạm vi |
+|---|---|---|
+| mapDownload | Tắt | Công tắc chung cho tải mới và sửa dữ liệu |
+| mapUpdates | Bật | Cho phép gói theo đường dẫn phiên bản khi công tắc chung bật |
+| baseText | Bật | Cho phép bản vá chữ 1–60 khi công tắc chung bật |
+| background | Bật | Cho phép chọn nền có sẵn qua trường background |
+| celebrations | Bật | Hiện thông báo thành tích, không xóa thành tích đã đạt |
+
+limits chọn mốc cao nhất không vượt phiên bản hiện tại, rồi dùng default hoặc giá trị trong app nếu không có mốc. freeHint chỉ là ví dụ cho bộ đọc, chưa thay đổi luật gợi ý. VIP, quảng cáo, shop và sự kiện chưa được triển khai. Remote không cấp quyền sở hữu hoặc thay đổi logic đã đóng gói.
+
+### Map và ngoại tuyến
+
+- Dữ liệu vẫn ở [game/v1/maps](../v1/maps/) và [index.json](../v1/index.json). Phiên bản cấu hình và phiên bản gói độc lập.
+- App cần features.mapDownload.enabled bật và danh sách publicMaps hợp lệ. Dùng metadata của đúng gói đã ký. Đặt access bằng public. Với tệp có sẵn ở maps/61.map dùng direct bằng true. Với bản vá tại maps/v2/61.map dùng direct bằng false và version bằng 2. Mỗi first một mục. Đối chiếu packId, version, sizeBytes, sha256, languages và minimumAppVersion. Bản vá chữ dùng first bằng 1, packId bằng base-text, required bằng false. Không chép gói Dev sang main.
+- App không tự đoán URL của gói bị thiếu. Khi tải tắt, vẫn đọc được các gói hợp lệ đã cài. Bật tải không tự cấp VIP. Không đưa nội dung riêng tư hay trả phí vào repo này, kể cả trên develop. Tệp công khai có thể được tải trực tiếp.
+- App tải cấu hình lúc khởi động với thời hạn 4 giây. Mất mạng dùng giao diện đã lưu và dữ liệu đã cài, không dùng cache để ép cập nhật hoặc cho tải mới. Thiết bị không kết nối sẽ không biết thay đổi mới. V1 có thể vẫn thi hành chính sách đã lưu trong bản cũ.

@@ -14,7 +14,7 @@ Bốn nhóm nội dung ngoài version.json có `revision`, `bundle` và `items`.
 
 Ví dụ lấy `manifests/maps.json`, tìm ID `maps/catalog.json`, tải tệp và các dependencies hoặc lấy toàn bộ từ `bundle.path`. Kiểm tra kích thước và SHA-256 trước khi sử dụng. Giữ phiên bản hợp lệ gần nhất nếu mạng lỗi. SHA-256 giúp phát hiện sai lệch tệp, việc xác thực nguồn phát hành cần cơ chế chữ ký riêng.
 
-Bộ dữ liệu gốc trên web lưu riêng với 60 màn đóng trong app. version.json chỉ mô tả bản tải web. Chính sách cập nhật và tải map thuộc [v2](../game/v2/README.md). V1 được sinh từ v2.
+Bộ dữ liệu gốc trên web lưu riêng với 60 màn đóng trong app. version.json chỉ mô tả bản tải web. Chính sách cập nhật và tải map thuộc [v2](../game/v1/README.md). V1 được sinh từ v2.
 
 ## Gói cài qua HTTPS
 
@@ -28,4 +28,4 @@ Giữ nguyên tên và dữ liệu gói đã phát hành trong cùng kênh. Khi 
 
 - Bản 0.1.1 giữ mapDownloadsEnabled bằng false. Trước khi mở tải lần đầu, bộ Release sky61, sky71 và sky86 đã thay demo Vườn sao trên main. Các tệp tương ứng trong maps là 61.map, 71.map và 86.map. Chưa có mapReleases trong app.json. Kiểm tra nâng cấp từ máy đã cài demo trước khi bật tải. Không đồng bộ Builds/Maps, Builds/Expansion hoặc Builds/MapReview-0.1.1 lên main.
 - Khi sửa chữ màn 1–60, dùng bản vá với first bằng 1. Với gói mở rộng, giữ first và packId, tăng version. Kiểm tra bản Release chỉ có en, zh-Hans, ja, es, pt-BR. Bản Dev có thêm vi.
-- Với gói sửa đổi, xem [quy trình đồng bộ v2 và v1](../game/v2/README.md). Đưa tệp đã ký lên đúng môi trường trước khi đưa metadata vào publicMaps. Không sửa v1 trực tiếp.
+- Với gói sửa đổi, xem [quy trình cấu hình v1](../game/v1/README.md). Đưa tệp đã ký lên đúng môi trường trước khi đưa metadata vào publicMaps. Không sửa v1 trực tiếp.

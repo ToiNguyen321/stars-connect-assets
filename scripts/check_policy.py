@@ -1,12 +1,10 @@
-"""Validate the editable v2 config and project safe settings onto v1. Run --check in CI."""
-import argparse
+"""Validate game/v1/app.json without rewriting files."""
 import json
 import re
 from pathlib import Path
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-V2 = ROOT / "game/v2/app.json"
 V1 = ROOT / "game/v1/app.json"
 PLATFORMS = ("android", "ios", "windows", "macos")
 ZERO = "0.0.0"
@@ -43,8 +41,8 @@ def check_url(link, platform):
         require(u.hostname == "danikcn.github.io" and u.path.startswith("/stars-connect-assets/downloads/"), "Download host")
 
 
-def project(data):
-    require(data.get("schemaVersion", 2) == 2, "Expected schema 2")
+def validate(data):
+    require(data.get("schemaVersion", 1) == 1, "Expected schema 1")
     require(not set(data) - {"schemaVersion","features","limits","update","disabledLevels","background","icon","publicMaps"}, "Unknown settings")
     features = data.get("features", {})
     for key, rule in features.items():
@@ -61,11 +59,6 @@ def project(data):
             require(type(value) is int and 0 <= value <= 2147483647, "Invalid limit")
     levels = data.get("disabledLevels", [])
     require(type(levels) is list and all(type(n) is int and n > 0 for n in levels), "Invalid disabledLevels")
-    # Old clients cannot filter a feed by version or pack. Only allow the original free chain.
-    maps = features.get("mapDownload", {})
-    allow = maps.get("enabled", False) and maps.get("minVersion", ZERO) == ZERO and not maps.get("excludeVersions")
-    out = dict(schemaVersion=1, mapDownloadsEnabled=bool(allow), disabledLevels=levels,
-               background=data.get("background", "dawn"), icon=data.get("icon", "default"))
     updates = data.get("update", {})
     require(not set(updates) - set(PLATFORMS), "Unknown platform")
     for platform in PLATFORMS:
@@ -78,17 +71,11 @@ def project(data):
         url = rule.get("url", "")
         if latest != ZERO or url:
             check_url(url, platform)
-        # v1 prompts for every release below its latest, even for a silent v2 release.
-        out[platform] = dict(minimum=low, latest=prompt, url=url if prompt != ZERO else "")
-    return out
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true")
-    args = parser.parse_args()
-    data = json.loads(V2.read_text(), object_pairs_hook=unique)
-    old = project(data)
+    data = json.loads(V1.read_text(), object_pairs_hook=unique)
+    validate(data)
     index = json.loads((V1.parent/"index.json").read_text())["packs"]
     public = data.get("publicMaps", [])
     require(type(public) is list, "Invalid publicMaps")
@@ -105,16 +92,8 @@ def main():
     require(all(inventory.get(k)==v for k,v in direct.items()), "Map mismatch")
     if data.get("features",{}).get("mapDownload",{}).get("enabled"):
         require(public, "Missing public map inventory")
-    if old["mapDownloadsEnabled"]:
-        old["mapDownloadsEnabled"] = (direct == inventory and set(inventory)=={61,71,86}
-            and all(r["minimumAppVersion"]==ZERO for r in public if r.get("direct")))
-    text = json.dumps(old, indent=2, ensure_ascii=False)+"\n"
-    require(max(V2.stat().st_size,len(text.encode()))<=16384, "Config exceeds 16 KiB")
-    if args.check:
-        require(json.loads(V1.read_text(),object_pairs_hook=unique)==old,"Run python3 scripts/sync_policy.py")
-    else:
-        V1.write_text(text)
-    print("OK v2 + v1 / legacy maps",old["mapDownloadsEnabled"])
+    require(V1.stat().st_size<=16384, "Config exceeds 16 KiB")
+    print("OK game/v1/app.json")
 
 
 if __name__ == "__main__":

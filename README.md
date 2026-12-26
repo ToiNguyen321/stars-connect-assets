@@ -2,9 +2,7 @@
 
 ## Quản lý cấu hình
 
-[Hướng dẫn đồng bộ và khôi phục](game/v2/README.md) · [Sửa v2](game/v2/app.json) · [Kiểm tra v1 tự sinh](game/v1/app.json)
-
-Trang quản lý chạy cục bộ ở `features_tmp/version-config/index.html` trong repo Unity. Dùng đúng nhánh khi mở tệp. Sau khi chỉnh, chạy `python3 scripts/sync_policy.py` và `python3 scripts/check.py` trước khi commit cả v1 và v2.
+[Hướng dẫn](game/v1/README.md) · [Cấu hình duy nhất](game/v1/app.json). Kiểm tra bằng `python3 scripts/check.py`.
 
 ## Trang tải
 

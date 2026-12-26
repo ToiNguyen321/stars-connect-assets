@@ -23,6 +23,13 @@ def unique(pairs):
     return result
 
 
+def optional_text(value, fallback=""):
+    if value is None:
+        return fallback
+    require(isinstance(value,str), "Expected string or null")
+    return value.strip() or fallback
+
+
 def version(value):
     require(type(value) is str and re.fullmatch(r"(0|[1-9][0-9]{0,9})(\.(0|[1-9][0-9]{0,9})){2}", value), "Invalid version " + str(value))
     parts = tuple(map(int, value.split(".")))
@@ -45,27 +52,32 @@ def check_prompt(prompt):
     languages={"en","ja","zh-Hans","es","pt-BR","vi"}
     limits={"title":32,"message":100,"primary":22,"secondary":22,"retry":22}
     require(isinstance(prompt,dict) and not set(prompt)-languages-{"style","repeat"}, "Unknown prompt field")
-    require(prompt.get("style","standard") in ("standard","compact"), "Invalid prompt style")
-    require(prompt.get("repeat","always") in ("always","daily","once"), "Invalid prompt repeat")
+    require(optional_text(prompt.get("style"),"standard") in ("standard","compact"), "Invalid prompt style")
+    require(optional_text(prompt.get("repeat"),"always") in ("always","daily","once"), "Invalid prompt repeat")
     for locale in languages.intersection(prompt):
         copy=prompt[locale]
         require(isinstance(copy,dict) and not set(copy)-set(limits), "Invalid prompt language fields")
         for key,text in copy.items():
-            require(isinstance(text,str) and text.strip() and len(text.encode("utf-16-le"))<=2*limits[key]
+            text=optional_text(text)
+            require(len(text.encode("utf-16-le"))<=2*limits[key]
                     and not re.search(r"[<>\x00-\x1f\x7f-\x9f]",text), "Invalid prompt "+locale+" "+key)
 
 
 def validate(data):
     require(data.get("schemaVersion", 1) == 1, "Expected schema 1")
     require(not set(data) - {"schemaVersion","features","limits","update","disabledLevels","background","icon","publicMaps"}, "Unknown settings")
+    require(optional_text(data.get("background"),"dawn") in ("dawn","sky0","sky1","sky2","sky3"), "Invalid background")
+    require(optional_text(data.get("icon"),"default") in ("default","orbit"), "Invalid icon")
     features = data.get("features", {})
     for key, rule in features.items():
         require(isinstance(rule, dict) and not set(rule) - {"enabled","minVersion","excludeVersions"}, key)
         require(type(rule.get("enabled", False)) is bool, key)
-        version(rule.get("minVersion", ZERO))
+        version(optional_text(rule.get("minVersion"), ZERO))
         require(type(rule.get("excludeVersions", [])) is list, key)
         for v in rule.get("excludeVersions", []):
-            version(v)
+            excluded = optional_text(v)
+            if excluded:
+                version(excluded)
     for values in data.get("limits", {}).values():
         for key, value in values.items():
             if key != "default":
@@ -73,24 +85,29 @@ def validate(data):
             require(type(value) is int and 0 <= value <= 2147483647, "Invalid limit")
     levels = data.get("disabledLevels", [])
     require(type(levels) is list and all(type(n) is int and n > 0 for n in levels), "Invalid disabledLevels")
+    inactive = []
     updates = data.get("update", {})
     require(not set(updates) - set(PLATFORMS), "Unknown platform")
     for platform in PLATFORMS:
         rule = updates.get(platform, {})
         require(not set(rule) - {"minimum","recommended","latest","url","prompt"}, platform)
         check_prompt(rule.get("prompt",{}))
-        low = rule.get("minimum", ZERO)
-        prompt = rule.get("recommended", low)
-        latest = rule.get("latest", prompt)
+        low = optional_text(rule.get("minimum"), ZERO)
+        prompt = optional_text(rule.get("recommended"), low)
+        latest = optional_text(rule.get("latest"), prompt)
         require(version(low) <= version(prompt) <= version(latest), platform + " thresholds")
-        url = rule.get("url", "")
-        if latest != ZERO or url:
+        url = optional_text(rule.get("url"))
+        if url:
             check_url(url, platform)
+        elif latest != ZERO:
+            inactive.append(platform)
+    return inactive
 
 
 def main():
     data = json.loads(V1.read_text(), object_pairs_hook=unique)
-    validate(data)
+    for platform in validate(data):
+        print("WARNING: no URL, app updates disabled for",platform)
     index = json.loads((V1.parent/"index.json").read_text())["packs"]
     public = data.get("publicMaps", [])
     require(type(public) is list, "Invalid publicMaps")

@@ -4,6 +4,29 @@ Chỉ sửa [game/v1/app.json](app.json). Nhánh main dùng cho Release, develop
 
 Dùng `features_tmp/version-config/index.html` bên Unity hoặc sửa trực tiếp. Chạy `python3 scripts/check.py`, `python3 -B scripts/test_policy.py` và `python3 scripts/sync_maps.py --check`. Kiểm tra diff của đúng nhánh. Để khôi phục, lấy app.json từ commit đã kiểm tra của nhánh đó rồi chạy lại các bước trên.
 
+## Trường trống từ Android 0.1.1 mã 10
+
+Quy tắc sau áp dụng cho **trường chuỗi tùy chọn**. Bỏ trường, đặt `null`, `""` hoặc toàn khoảng trắng đều dùng giá trị mặc định. Khoảng trắng đầu và cuối bị loại bỏ. Chuỗi `"null"` là chữ, khác với giá trị JSON `null`.
+
+| Trường | Khi để trống |
+|---|---|
+| `background`, `icon` | `dawn`, `default` |
+| `minimum` | `0.0.0` |
+| `recommended` | Lấy `minimum` đã xử lý |
+| `latest` | Lấy `recommended` đã xử lý |
+| `url` | Không hiện thông báo trên nền tảng đó. Các phần config hợp lệ khác vẫn áp dụng. Nếu có mốc lớn hơn 0.0.0, trang quản lý và công cụ kiểm tra sẽ cảnh báo |
+| `prompt.repeat`, `prompt.style` | `always`, `standard` |
+| `title`, `primary`, `secondary`, `retry` | Dùng câu trong app theo ngôn ngữ và chế độ hiện tại. Giữ nguyên các bản dịch khác |
+| `message` | Ẩn dòng mô tả |
+| `features.*.minVersion` | Không đặt mốc tối thiểu, vẫn xét cờ bật và ngoại lệ |
+| Phần tử trống trong `excludeVersions` | Bỏ qua phần tử đó, giữ các phiên bản hợp lệ |
+
+**Ví dụ**. Nếu minimum là 0.2.0, hai mốc còn lại trống và URL hợp lệ, các bản dưới 0.2.0 bị buộc cập nhật. Nếu chỉ có recommended là 0.2.0 và URL hợp lệ, các bản dưới 0.2.0 được nhắc tùy chọn. Để tắt hẳn, bỏ mục nền tảng hoặc đặt cả ba mốc về 0.0.0 và URL trống.
+
+Giữ đúng kiểu cho `enabled` (true hoặc false), số trong `limits` (kể cả 0), `disabledLevels`, `excludeVersions` và `publicMaps` (mảng, rỗng dùng `[]`). Không đổi mốc sai định dạng, thứ tự sai hoặc URL ngoài danh sách cho phép thành mặc định. Những lỗi này vẫn có thể khiến app từ chối file mới. Không nới điều kiện cho dữ liệu bắt buộc của map như `minimumAppVersion`, `packId`, `access` và SHA-256. App không tự suy ra quyền tải từ giá trị trống.
+
+Khi cần hỗ trợ bản thử mã 9 trở về trước, bỏ hẳn trường chuỗi không dùng thay vì nhập chuỗi rỗng ở mốc phiên bản. Trang quản lý loại bỏ trường chữ trống khi nhập và giữ URL trống nếu có. Trước khi đẩy, kiểm tra file xuất bằng `python3 scripts/check.py` trong repo assets.
+
 ## Nội dung thông báo từ Android 0.1.1 mã 9
 
 Mỗi nền tảng có thể thêm `prompt` trong `update.android`, `update.ios`, `update.windows` hoặc `update.macos`. Ví dụ sau chỉ minh họa giá trị của `prompt`. Chính sách phiên bản và URL vẫn nằm bên cạnh trường này.

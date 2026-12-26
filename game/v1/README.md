@@ -1,10 +1,11 @@
 # Điều khiển bản phát hành Stars Connect
 
-Game đọc [app.json](app.json) qua HTTPS khi mở màn Boot. Chỉnh tệp này trên nhánh main để thay đổi chính sách cho các bản app đã tích hợp tính năng này. Không cần thay đổi website.
+Game đọc [app.json](app.json) qua HTTPS khi mở màn Boot. Thử thay đổi ở nhánh `develop` cho Android Test và Editor. Nhánh `main` phục vụ người chơi. Chỉ cập nhật main sau khi duyệt phát hành. Không cần thay đổi website.
 
 | Trường | Giá trị |
 | --- | --- |
 | schemaVersion | Giữ số 1 |
+| mapDownloadsEnabled | Boolean. Chỉ true mới cho phép tải thêm. False vẫn giữ gói đã cài. |
 | disabledLevels | Danh sách số màn tạm khóa. Ví dụ `[63, 67]` giữ nguyên số màn với dấu chấm than, bỏ qua khi chơi và ẩn ảnh trong Sưu tập. Đặt `[]` để mở lại. Không thay đổi gói map hoặc xóa ảnh trên máy. |
 | background | dawn hoặc sky0, sky1, sky2, sky3. Các ảnh đã nằm trong app |
 | icon | default hoặc orbit. Chọn biểu tượng đề xuất trong Cài đặt trên iOS và Android. Người chơi xác nhận đổi |

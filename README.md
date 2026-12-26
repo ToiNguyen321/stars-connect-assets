@@ -14,7 +14,15 @@ Landing page tiếng Việt và kho nội dung tĩnh cho game Unity Stars Connec
 
 ## Kho cập nhật trong game
 
-Unity đọc trực tiếp `https://raw.githubusercontent.com/ToiNguyen321/stars-connect-assets/main/game/v1/maps/`. [61.map](game/v1/maps/61.map) chứa 10 màn thử Vườn sao 61–70. Khi đã cài đến màn 70, game yêu cầu `71.map`. Bản cũ vẫn có thể dùng nhánh map-demo-v1.
+Ứng dụng test và Unity Editor dùng nhánh `develop`. Bản Android release dùng `main`. Mỗi nhánh có `game/v1/app.json`, `game/v1/maps/` và `game/v1/index.json` riêng. Bộ thử 61–100 có ba gói bắt đầu từ màn 61, 71 và 86. Trên develop, tắt liên kết cập nhật bản thật và dùng Firebase test để thử thông báo.
+
+## Kiểm duyệt trước khi đẩy
+
+1. Kiểm tra nhánh bằng `git status -sb`. Làm và thử trên develop. Chỉ chuyển từng tệp đã duyệt sang main khi có lệnh phát hành. Giữ nguyên chính sách cập nhật, cờ tải map và gói đã phát hành trên main. Không gộp cả nhánh develop.
+2. Duyệt tranh, nét, sao, khớp nối, độ khó và cách giải theo `../InfiniteSky/Docs/MAP_CREATION_RULES.md`. Dùng Unity kiểm tra chữ ký và cài thử đúng thứ tự. Đối chiếu danh mục, ID và tiến độ cũ. Chạy script xử lý ảnh ở repo Unity trước khi tạo gói. Xem lại ảnh và bản xem trước, kể cả dấu nhìn thấy.
+3. Đưa ảnh thay đổi vào revision mới, tạo lại ZIP cùng bản kê. Giữ đường dẫn đã phát hành. Hai nhóm assets và artworks đang dùng ZIP v2. Các tệp giữ nguyên có thể tiếp tục dùng URL v1.
+4. Chạy `python3 scripts/review_release.py develop` từ repo này. Dùng `--unity đường_dẫn_repo_Unity` nếu hai repo không cùng thư mục cha. Cần Python 3.9+, Bash và ExifTool. Script so nhánh, cấu hình cập nhật, map, bản kê, ZIP và quét metadata trên bản sao ảnh đang dùng. Lỗi hoặc ảnh cần xử lý sẽ chặn kiểm duyệt. Script không phát hiện watermark ẩn trong pixel.
+5. Trước khi phát hành, chạy lại với đối số `main` trên nhánh main đã có bộ kiểm tra. Sau khi đẩy, đối chiếu SHA-256 từ GitHub Raw. Thử cài trên máy riêng và kiểm tra khi mất mạng.
 
 Xuất gói đã ký trong Unity vào Builds/Maps, sau đó chạy từ repo này.
 

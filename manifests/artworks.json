@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "revision": 1,
+  "revision": 2,
   "bundle": {
-    "path": "content/v1/artworks.zip",
-    "bytes": 19945388,
-    "sha256": "7fddec87cdbe8d68d959906342da436668c90c5ef0bdd486e04d648f6e8d5eef"
+    "path": "content/v2/artworks.zip",
+    "bytes": 19876359,
+    "sha256": "3ebaa47149f4af80c9d3de5351231ac26078f3ed437b56a3f47ad7a60d793d6c"
   },
   "items": [
     {
       "id": "artworks/Editor/Details.png",
-      "version": 1,
+      "version": 2,
       "dependencies": [],
-      "path": "content/v1/artworks/Editor/Details.png",
-      "bytes": 2352457,
-      "sha256": "70dd21cb9adcaff3d65df1024b0ae90a56fa54292265d2296854a19ca2ec95af"
+      "path": "content/v2/artworks/Editor/Details.png",
+      "bytes": 2330564,
+      "sha256": "0d3bf522df2a31479a1eed6d0da340fe3c56f6f48404318eff4226ba8e1c3480"
     },
     {
       "id": "artworks/Editor/Illustrations/Flag.jpg",
@@ -25,51 +25,51 @@
     },
     {
       "id": "artworks/Editor/Illustrations/Sheet0.png",
-      "version": 1,
+      "version": 2,
       "dependencies": [],
-      "path": "content/v1/artworks/Editor/Illustrations/Sheet0.png",
-      "bytes": 2179789,
-      "sha256": "ff135a237a70083d14cc598aeeebeebd351ef3bc46777d0afaf18fe15a4a0923"
+      "path": "content/v2/artworks/Editor/Illustrations/Sheet0.png",
+      "bytes": 2157896,
+      "sha256": "3a52e2eb13412befd3e8e7c2e699d67b457e4df61f2d40c6becee4ecd219b8df"
     },
     {
       "id": "artworks/Editor/Illustrations/Sheet1.png",
-      "version": 1,
+      "version": 2,
       "dependencies": [],
-      "path": "content/v1/artworks/Editor/Illustrations/Sheet1.png",
-      "bytes": 1857389,
-      "sha256": "84a830c32f29a87e975299ff7012ddb0a6d302e017cd8ac493e93908516255f9"
+      "path": "content/v2/artworks/Editor/Illustrations/Sheet1.png",
+      "bytes": 1833723,
+      "sha256": "1f76b668bc2d4cdd47f7c503e65b5d85ebab6d5d7ba14d8b024c8f0fcab035a0"
     },
     {
       "id": "artworks/Editor/Illustrations/Sheet2.png",
-      "version": 1,
+      "version": 2,
       "dependencies": [],
-      "path": "content/v1/artworks/Editor/Illustrations/Sheet2.png",
-      "bytes": 2196836,
-      "sha256": "50654ab1a5df35bb1a0b42e7402ae813f6a578979fddf36f474d5911286b1550"
+      "path": "content/v2/artworks/Editor/Illustrations/Sheet2.png",
+      "bytes": 2174943,
+      "sha256": "6b418dd3d992a45013f2ee8743dc6e1392201aaa0946f5415e513bbd16ef23cd"
     },
     {
       "id": "artworks/Editor/Illustrations/Sheet3.png",
-      "version": 1,
+      "version": 2,
       "dependencies": [],
-      "path": "content/v1/artworks/Editor/Illustrations/Sheet3.png",
-      "bytes": 2422459,
-      "sha256": "128da8dd5684b2d9ef80daf9ffb0266dd2ada95df9118306ba2a3eeb15bef7e7"
+      "path": "content/v2/artworks/Editor/Illustrations/Sheet3.png",
+      "bytes": 2398793,
+      "sha256": "cb7befe677d736fc82fc798d67bf783308fbf233f8e6b69490a5404c24fbaac2"
     },
     {
       "id": "artworks/Editor/Illustrations/Sheet4.png",
-      "version": 1,
+      "version": 2,
       "dependencies": [],
-      "path": "content/v1/artworks/Editor/Illustrations/Sheet4.png",
-      "bytes": 2386470,
-      "sha256": "52a5fd56e756b5255aedd34613f42ddc6e868e9b76a2dd48fd52ce789fb51547"
+      "path": "content/v2/artworks/Editor/Illustrations/Sheet4.png",
+      "bytes": 2362804,
+      "sha256": "5af3bd18c9e2131328bff14e4b2dd0808a1c53d02db8a71138eec1504fe07b59"
     },
     {
       "id": "artworks/Resources/Sky/Art.png",
-      "version": 1,
+      "version": 2,
       "dependencies": [],
-      "path": "content/v1/artworks/Resources/Sky/Art.png",
-      "bytes": 2149679,
-      "sha256": "aad08e91fe7864b5c5dfb71db6b2f1cc192b8b886a7146890bd1cbf0fc9d6887"
+      "path": "content/v2/artworks/Resources/Sky/Art.png",
+      "bytes": 2126013,
+      "sha256": "d0c5cf3f8ee148476417e272f3eb0b4c61eea1b3869b29fc087688484fab104b"
     },
     {
       "id": "artworks/Resources/ArtPacks/begin.skypack",

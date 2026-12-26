@@ -1,43 +1,43 @@
 {
   "schemaVersion": 1,
-  "revision": 1,
+  "revision": 2,
   "bundle": {
-    "path": "content/v1/assets.zip",
-    "bytes": 12449647,
-    "sha256": "621b82aaecea77fc9b136c2ad9a19d0e056e2108ec122a4c446df6d504b0565d"
+    "path": "content/v2/assets.zip",
+    "bytes": 12378660,
+    "sha256": "dcb518a296cd70428c1b86f1b3fc39029ffcd44cee1690e46b86857ece8edb9a"
   },
   "items": [
     {
       "id": "assets/Sky0.png",
-      "version": 1,
+      "version": 2,
       "dependencies": [],
-      "path": "content/v1/assets/Sky0.png",
-      "bytes": 1786962,
-      "sha256": "5013f93b9769d91fe1833149514899c3dae8e2666b4b458bfc34bd08f101d256"
+      "path": "content/v2/assets/Sky0.png",
+      "bytes": 1763296,
+      "sha256": "f44f3628f9512d0e265bdfd85f8b5957e92dcb9d177031e56050f0a4ab0971a0"
     },
     {
       "id": "assets/Sky1.png",
-      "version": 1,
+      "version": 2,
       "dependencies": [],
-      "path": "content/v1/assets/Sky1.png",
-      "bytes": 2139631,
-      "sha256": "1019fe7d32db0644e8c14de2c0317408881b804a72f4322bdac2adb4c01a5300"
+      "path": "content/v2/assets/Sky1.png",
+      "bytes": 2115965,
+      "sha256": "1f2224fdaf5d319d2f9b4b549c727436300c93a0cffa2d6c0ffc2b743116df03"
     },
     {
       "id": "assets/Sky2.png",
-      "version": 1,
+      "version": 2,
       "dependencies": [],
-      "path": "content/v1/assets/Sky2.png",
-      "bytes": 2002259,
-      "sha256": "266b0b451312edc34e09ba3d547f26938e5431f63384861ccf931c5d43cdee3a"
+      "path": "content/v2/assets/Sky2.png",
+      "bytes": 1980366,
+      "sha256": "12d6a7d92322b1d7236e03656426b984df6b6b4776b77643abe0f99761f33429"
     },
     {
       "id": "assets/Sky3.png",
-      "version": 1,
+      "version": 2,
       "dependencies": [],
-      "path": "content/v1/assets/Sky3.png",
-      "bytes": 2066891,
-      "sha256": "f9c5e6b3d82d020a958a9cecda0048ae3ab6ea992b10187afd97300bbad326e1"
+      "path": "content/v2/assets/Sky3.png",
+      "bytes": 2043225,
+      "sha256": "5ec08356c72feb3356f249a10f408c0695efb510ad2f8c9c7a094d55a30a94e4"
     },
     {
       "id": "assets/Collection.png",
@@ -49,27 +49,27 @@
     },
     {
       "id": "assets/StellarWhale.png",
-      "version": 1,
+      "version": 2,
       "dependencies": [],
-      "path": "content/v1/assets/StellarWhale.png",
-      "bytes": 1333008,
-      "sha256": "3898b0decca942fe7fc5c479a76e13f2fcac3d9269cf99222f5abd13d75bf2b6"
+      "path": "content/v2/assets/StellarWhale.png",
+      "bytes": 1311115,
+      "sha256": "ce76eefd2f2b2aefcb3e26d42dd2662da1757065752c9f5e735ea1df4430a6fe"
     },
     {
       "id": "assets/Dawn.png",
-      "version": 1,
+      "version": 2,
       "dependencies": [],
-      "path": "content/v1/assets/Dawn.png",
-      "bytes": 1596693,
-      "sha256": "e47811a44f3f7a7eda33dbb24fede4d2e310732037ae2c0c2320853aff27022f"
+      "path": "content/v2/assets/Dawn.png",
+      "bytes": 1573027,
+      "sha256": "7f905289198de95a69889d4217e32849fa17fa7e8823a0372f961e8e8865e83d"
     },
     {
       "id": "assets/CelestialButterfly.png",
-      "version": 1,
+      "version": 2,
       "dependencies": [],
-      "path": "content/v1/assets/CelestialButterfly.png",
-      "bytes": 1282177,
-      "sha256": "8dfd64862c5a49cf8d284b54eb3d01783596f314bddebe14e9714765083c406b"
+      "path": "content/v2/assets/CelestialButterfly.png",
+      "bytes": 1260284,
+      "sha256": "2e8869f92543a0bdb3f58490db75927f30c6f6d942aadb5bd98312ed66b9937a"
     }
   ]
 }

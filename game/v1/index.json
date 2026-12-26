@@ -5,8 +5,20 @@
     {
       "first": 61,
       "path": "maps/61.map",
-      "bytes": 3794091,
-      "sha256": "7f7ad98cffd69481e85054c9c795579b9995a18167239d3e00dee9f0d24383b2"
+      "bytes": 3441115,
+      "sha256": "ea0aad07fb2901b796921e81ad9936dc71ed2cb800f2dc4a6be353f71846a571"
+    },
+    {
+      "first": 71,
+      "path": "maps/71.map",
+      "bytes": 4813133,
+      "sha256": "ab2b25615d6c5b1c0bfa4f233edaa78af941112e2be131e208ff02a66a57e177"
+    },
+    {
+      "first": 86,
+      "path": "maps/86.map",
+      "bytes": 5544906,
+      "sha256": "82c84350f2582600920018dff2ed4868c5aca2717ec3e3ff2d6a836101a61146"
     }
   ]
 }

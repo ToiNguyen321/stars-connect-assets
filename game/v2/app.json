@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 2,
+  "features": {
+    "mapDownload": {
+      "enabled": true
+    }
+  },
+  "publicMaps": [
+    {
+      "first": 61,
+      "version": 1,
+      "packId": "sky61",
+      "sizeBytes": 3441115,
+      "access": "public",
+      "direct": true,
+      "minimumAppVersion": "0.0.0",
+      "sha256": "ea0aad07fb2901b796921e81ad9936dc71ed2cb800f2dc4a6be353f71846a571",
+      "languages": [
+        "vi",
+        "en"
+      ]
+    },
+    {
+      "first": 71,
+      "version": 1,
+      "packId": "sky71",
+      "sizeBytes": 4813133,
+      "access": "public",
+      "direct": true,
+      "minimumAppVersion": "0.0.0",
+      "sha256": "ab2b25615d6c5b1c0bfa4f233edaa78af941112e2be131e208ff02a66a57e177",
+      "languages": [
+        "vi",
+        "en"
+      ]
+    },
+    {
+      "first": 86,
+      "version": 1,
+      "packId": "sky86",
+      "sizeBytes": 5544906,
+      "access": "public",
+      "direct": true,
+      "minimumAppVersion": "0.0.0",
+      "sha256": "82c84350f2582600920018dff2ed4868c5aca2717ec3e3ff2d6a836101a61146",
+      "languages": [
+        "vi",
+        "en"
+      ]
+    }
+  ]
+}

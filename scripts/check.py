@@ -1,10 +1,13 @@
 """Verify static packages, manifests and downloads without network access."""
+import subprocess
+import sys
 import hashlib
 import json
 from pathlib import Path
 from zipfile import ZipFile
 
 root = Path(__file__).resolve().parents[1]
+subprocess.run([sys.executable, str(root / "scripts/sync_policy.py"), "--check"], check=True)
 
 def check(item):
     path = root/item['path']

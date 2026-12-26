@@ -1,5 +1,6 @@
 {
   "schemaVersion": 1,
+  "mapDownloadsEnabled": false,
   "disabledLevels": [],
   "background": "dawn",
   "icon": "default",

@@ -1,10 +1,52 @@
 {
   "schemaVersion": 1,
+  "background": "dawn",
+  "icon": "default",
+  "disabledLevels": [],
+  "update": {
+    "android": {
+      "minimum": "0.0.0",
+      "recommended": "0.0.0",
+      "latest": "0.0.0",
+      "url": ""
+    },
+    "ios": {
+      "minimum": "0.0.0",
+      "recommended": "0.0.0",
+      "latest": "0.0.0",
+      "url": ""
+    },
+    "windows": {
+      "minimum": "0.0.0",
+      "recommended": "0.0.0",
+      "latest": "0.0.0",
+      "url": ""
+    },
+    "macos": {
+      "minimum": "0.0.0",
+      "recommended": "0.0.0",
+      "latest": "0.0.0",
+      "url": ""
+    }
+  },
   "features": {
     "mapDownload": {
+      "enabled": false
+    },
+    "mapUpdates": {
+      "enabled": true
+    },
+    "baseText": {
+      "enabled": true
+    },
+    "background": {
+      "enabled": true
+    },
+    "celebrations": {
       "enabled": true
     }
   },
+  "limits": {},
   "publicMaps": [
     {
       "first": 61,

@@ -8,25 +8,181 @@
       "minimum": "0.0.0",
       "recommended": "0.0.0",
       "latest": "0.0.0",
-      "url": ""
+      "url": "",
+      "prompt": {
+        "repeat": "always",
+        "style": "standard",
+        "en": {
+          "title": "An update is available",
+          "message": "Update to get the latest fixes and improvements.",
+          "primary": "Update now",
+          "secondary": "Later",
+          "retry": "Check again"
+        },
+        "zh-Hans": {
+          "title": "有新版本可用",
+          "message": "更新游戏，体验最新的优化和修复。",
+          "primary": "立即更新",
+          "secondary": "稍后",
+          "retry": "重新检查"
+        },
+        "ja": {
+          "title": "新しいバージョンがあります",
+          "message": "アップデートすると、最新の改善と不具合の修正が適用されます。",
+          "primary": "今すぐ更新",
+          "secondary": "あとで",
+          "retry": "もう一度確認"
+        },
+        "es": {
+          "title": "Hay una actualización",
+          "message": "Actualiza para obtener las últimas mejoras y correcciones.",
+          "primary": "Actualizar ahora",
+          "secondary": "Más tarde",
+          "retry": "Volver a comprobar"
+        },
+        "pt-BR": {
+          "title": "Atualização disponível",
+          "message": "Atualize para receber as últimas melhorias e correções.",
+          "primary": "Atualizar agora",
+          "secondary": "Mais tarde",
+          "retry": "Verificar de novo"
+        }
+      }
     },
     "ios": {
       "minimum": "0.0.0",
       "recommended": "0.0.0",
       "latest": "0.0.0",
-      "url": ""
+      "url": "",
+      "prompt": {
+        "repeat": "always",
+        "style": "standard",
+        "en": {
+          "title": "An update is available",
+          "message": "Update to get the latest fixes and improvements.",
+          "primary": "Update now",
+          "secondary": "Later",
+          "retry": "Check again"
+        },
+        "zh-Hans": {
+          "title": "有新版本可用",
+          "message": "更新游戏，体验最新的优化和修复。",
+          "primary": "立即更新",
+          "secondary": "稍后",
+          "retry": "重新检查"
+        },
+        "ja": {
+          "title": "新しいバージョンがあります",
+          "message": "アップデートすると、最新の改善と不具合の修正が適用されます。",
+          "primary": "今すぐ更新",
+          "secondary": "あとで",
+          "retry": "もう一度確認"
+        },
+        "es": {
+          "title": "Hay una actualización",
+          "message": "Actualiza para obtener las últimas mejoras y correcciones.",
+          "primary": "Actualizar ahora",
+          "secondary": "Más tarde",
+          "retry": "Volver a comprobar"
+        },
+        "pt-BR": {
+          "title": "Atualização disponível",
+          "message": "Atualize para receber as últimas melhorias e correções.",
+          "primary": "Atualizar agora",
+          "secondary": "Mais tarde",
+          "retry": "Verificar de novo"
+        }
+      }
     },
     "windows": {
       "minimum": "0.0.0",
       "recommended": "0.0.0",
       "latest": "0.0.0",
-      "url": ""
+      "url": "",
+      "prompt": {
+        "repeat": "always",
+        "style": "standard",
+        "en": {
+          "title": "An update is available",
+          "message": "Update to get the latest fixes and improvements.",
+          "primary": "Update now",
+          "secondary": "Later",
+          "retry": "Check again"
+        },
+        "zh-Hans": {
+          "title": "有新版本可用",
+          "message": "更新游戏，体验最新的优化和修复。",
+          "primary": "立即更新",
+          "secondary": "稍后",
+          "retry": "重新检查"
+        },
+        "ja": {
+          "title": "新しいバージョンがあります",
+          "message": "アップデートすると、最新の改善と不具合の修正が適用されます。",
+          "primary": "今すぐ更新",
+          "secondary": "あとで",
+          "retry": "もう一度確認"
+        },
+        "es": {
+          "title": "Hay una actualización",
+          "message": "Actualiza para obtener las últimas mejoras y correcciones.",
+          "primary": "Actualizar ahora",
+          "secondary": "Más tarde",
+          "retry": "Volver a comprobar"
+        },
+        "pt-BR": {
+          "title": "Atualização disponível",
+          "message": "Atualize para receber as últimas melhorias e correções.",
+          "primary": "Atualizar agora",
+          "secondary": "Mais tarde",
+          "retry": "Verificar de novo"
+        }
+      }
     },
     "macos": {
       "minimum": "0.0.0",
       "recommended": "0.0.0",
       "latest": "0.0.0",
-      "url": ""
+      "url": "",
+      "prompt": {
+        "repeat": "always",
+        "style": "standard",
+        "en": {
+          "title": "An update is available",
+          "message": "Update to get the latest fixes and improvements.",
+          "primary": "Update now",
+          "secondary": "Later",
+          "retry": "Check again"
+        },
+        "zh-Hans": {
+          "title": "有新版本可用",
+          "message": "更新游戏，体验最新的优化和修复。",
+          "primary": "立即更新",
+          "secondary": "稍后",
+          "retry": "重新检查"
+        },
+        "ja": {
+          "title": "新しいバージョンがあります",
+          "message": "アップデートすると、最新の改善と不具合の修正が適用されます。",
+          "primary": "今すぐ更新",
+          "secondary": "あとで",
+          "retry": "もう一度確認"
+        },
+        "es": {
+          "title": "Hay una actualización",
+          "message": "Actualiza para obtener las últimas mejoras y correcciones.",
+          "primary": "Actualizar ahora",
+          "secondary": "Más tarde",
+          "retry": "Volver a comprobar"
+        },
+        "pt-BR": {
+          "title": "Atualização disponível",
+          "message": "Atualize para receber as últimas melhorias e correções.",
+          "primary": "Atualizar agora",
+          "secondary": "Mais tarde",
+          "retry": "Verificar de novo"
+        }
+      }
     }
   },
   "features": {

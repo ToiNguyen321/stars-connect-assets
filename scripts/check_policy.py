@@ -41,6 +41,20 @@ def check_url(link, platform):
         require(u.hostname == "danikcn.github.io" and u.path.startswith("/stars-connect-assets/downloads/"), "Download host")
 
 
+def check_prompt(prompt):
+    languages={"en","ja","zh-Hans","es","pt-BR","vi"}
+    limits={"title":32,"message":100,"primary":22,"secondary":22,"retry":22}
+    require(isinstance(prompt,dict) and not set(prompt)-languages-{"style","repeat"}, "Unknown prompt field")
+    require(prompt.get("style","standard") in ("standard","compact"), "Invalid prompt style")
+    require(prompt.get("repeat","always") in ("always","daily","once"), "Invalid prompt repeat")
+    for locale in languages.intersection(prompt):
+        copy=prompt[locale]
+        require(isinstance(copy,dict) and not set(copy)-set(limits), "Invalid prompt language fields")
+        for key,text in copy.items():
+            require(isinstance(text,str) and text.strip() and len(text.encode("utf-16-le"))<=2*limits[key]
+                    and not re.search(r"[<>\x00-\x1f\x7f-\x9f]",text), "Invalid prompt "+locale+" "+key)
+
+
 def validate(data):
     require(data.get("schemaVersion", 1) == 1, "Expected schema 1")
     require(not set(data) - {"schemaVersion","features","limits","update","disabledLevels","background","icon","publicMaps"}, "Unknown settings")
@@ -63,7 +77,8 @@ def validate(data):
     require(not set(updates) - set(PLATFORMS), "Unknown platform")
     for platform in PLATFORMS:
         rule = updates.get(platform, {})
-        require(not set(rule) - {"minimum","recommended","latest","url"}, platform)
+        require(not set(rule) - {"minimum","recommended","latest","url","prompt"}, platform)
+        check_prompt(rule.get("prompt",{}))
         low = rule.get("minimum", ZERO)
         prompt = rule.get("recommended", low)
         latest = rule.get("latest", prompt)

@@ -4,6 +4,25 @@ Chỉ sửa [game/v1/app.json](app.json). Nhánh main dùng cho Release, develop
 
 Dùng `features_tmp/version-config/index.html` bên Unity hoặc sửa trực tiếp. Chạy `python3 scripts/check.py`, `python3 -B scripts/test_policy.py` và `python3 scripts/sync_maps.py --check`. Kiểm tra diff của đúng nhánh. Để khôi phục, lấy app.json từ commit đã kiểm tra của nhánh đó rồi chạy lại các bước trên.
 
+## Nội dung thông báo từ Android 0.1.1 mã 9
+
+Mỗi nền tảng có thể thêm `prompt` trong `update.android`, `update.ios`, `update.windows` hoặc `update.macos`. Ví dụ sau chỉ minh họa giá trị của `prompt`. Chính sách phiên bản và URL vẫn nằm bên cạnh trường này.
+
+```json
+{
+  "repeat": "once",
+  "style": "compact",
+  "en": { "title": "A new sky awaits", "message": "Explore the latest stages.", "primary": "Update now", "secondary": "Later", "retry": "Check again" },
+  "ja": { "message": "新しいステージをお楽しみください。" }
+}
+```
+
+- Bỏ `prompt` để dùng giao diện và câu chữ tích hợp. Mặc định `style` là `standard`, có thể chọn `compact` để thu gọn khoảng cách. Nội dung tùy chỉnh không làm bật thông báo.
+- `repeat` chỉ áp dụng khi khuyến nghị. `always` mặc định nhắc mỗi lần mở mới, `daily` sau 24 giờ kể từ khi hiển thị, `once` một lần cho mỗi bản đích. Đổi `latest` nhắc lại nếu bản cài vẫn dưới `recommended`. Bắt buộc luôn hiện khi lấy được cấu hình hợp lệ và bản cài dưới `minimum`. Trạng thái lưu cục bộ.
+- Chọn đúng mã ngôn ngữ `en`, `zh-Hans`, `ja`, `es`, `pt-BR`. Riêng develop hỗ trợ thêm `vi`. Chỉ khai báo phần cần đổi. Mỗi trường thiếu dùng chữ tích hợp của ngôn ngữ đang chơi. Không tự dịch hoặc lấy nội dung ngôn ngữ khác. Không có `message` thì ẩn dòng mô tả.
+- `title` tối đa 32, `message` 100, tên nút 22 đơn vị UTF-16. Không dùng thẻ định dạng hoặc xuống dòng. `primary` mở URL đã duyệt. `secondary` chỉ dành cho Để sau. `retry` chỉ dành cho Kiểm tra lại khi bắt buộc. Câu quá dài so với màn hình có thể trở về tiêu đề mặc định hoặc ẩn mô tả. Kiểm tra ảnh trước khi bật.
+- App cũ chưa hỗ trợ `prompt` dùng giao diện tích hợp. Giữ file dưới 16 KiB. Chỉ cập nhật nội dung khi cần, tránh sao chép toàn bộ bản dịch mặc định.
+
 ## Mặc định và ví dụ
 
 Tệp tối giản là `{"schemaVersion":1}`. Khi chưa có cấu hình hoặc không có mục phù hợp, game giữ 60 màn gốc, tiến độ, các gói hợp lệ đã cài, nền bình minh và lời chúc thành tích. Không tự tải map hay hiện lời nhắc. Các tính năng chưa được lập trình không thể bật qua tệp. Kích thước mỗi tệp tối đa 16 KiB UTF-8.

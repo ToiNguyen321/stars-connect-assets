@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 2,
+  "features": {
+    "mapDownload": { "enabled": false }
+  }
+}

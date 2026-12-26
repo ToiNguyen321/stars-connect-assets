@@ -1,5 +1,13 @@
 # Stars Connect
 
+## Quản lý cấu hình
+
+[Hướng dẫn đồng bộ và khôi phục](game/v2/README.md) · [Sửa v2](game/v2/app.json) · [Kiểm tra v1 tự sinh](game/v1/app.json)
+
+Trang quản lý chạy cục bộ ở `features_tmp/version-config/index.html` trong repo Unity. Dùng đúng nhánh khi mở tệp. Sau khi chỉnh, chạy `python3 scripts/sync_policy.py` và `python3 scripts/check.py` trước khi commit cả v1 và v2.
+
+## Trang tải
+
 Trang tải đa ngôn ngữ và kho nội dung tĩnh cho game Unity Stars Connect. Mở `index.html` hoặc chạy `python3 -m http.server 8000 --bind 127.0.0.1` và truy cập http://127.0.0.1:8000.
 
 | Đường dẫn | Nội dung |
@@ -14,11 +22,11 @@ Trang tải đa ngôn ngữ và kho nội dung tĩnh cho game Unity Stars Connec
 
 ## Bản tải 0.1.1
 
-[Trang tải](https://toinguyen321.github.io/stars-connect-assets/) chạy từ thư mục gốc trên main. [Bản kê](manifests/version.json) ghi kích thước và SHA-256 của APK Android ARM64 (versionCode 4), ZIP Windows x64 và ZIP macOS Apple Silicon. macOS dùng chữ ký ad hoc, chưa công chứng. Dự án Xcode iOS chỉ lưu cục bộ qua `sh scripts/ios.sh ../InfiniteSky`, chưa có IPA đã ký.
+[Trang tải](https://danikcn.github.io/stars-connect-assets/) chạy từ thư mục gốc trên main. [Bản kê](manifests/version.json) ghi kích thước và SHA-256 của APK Android ARM64 (versionCode 4), ZIP Windows x64 và ZIP macOS Apple Silicon. macOS dùng chữ ký ad hoc, chưa công chứng. Dự án Xcode iOS chỉ lưu cục bộ qua `sh scripts/ios.sh ../InfiniteSky`, chưa có IPA đã ký.
 
 Bản release dùng en, zh-Hans, ja, es và pt-BR. Bản dev giữ thêm vi. Khi thay bản tải, cập nhật ba tệp trong downloads, manifests/version.json và các liên kết, dung lượng, tham số v trong index.html. Tránh chạy scripts/sync.py vì công cụ cũ ghi lại cả nội dung gốc và bản tải.
 
-**Không bật nhắc cập nhật 0.1.1.** [Chính sách trong game](game/v1/app.json) độc lập với bản kê web. Android, Windows và macOS giữ minimum và latest ở 0.1.0. iOS giữ 0.0.0 và URL trống. mapDownloadsEnabled đang tắt và disabledLevels rỗng.
+**Trước khi phát hành** · Tắt nhắc và ép cập nhật cho toàn bộ nền tảng. Tải map prod tắt. Ba bản tải hiện có là bản thử trước thay đổi cấu hình. Không sửa phiên bản trong game theo bản kê web.
 
 ## Map trong game
 

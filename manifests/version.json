@@ -2,26 +2,10 @@
   "schemaVersion": 1,
   "release": "0.1.1",
   "downloads": {
-    "android": "downloads/Stars-Connect-Android.apk",
-    "windows": "downloads/Stars-Connect-Windows-x64.zip",
-    "macos": "downloads/Stars-Connect-macOS.zip",
+    "android": null,
+    "windows": null,
+    "macos": null,
     "ios": null
   },
-  "files": {
-    "android": {
-      "path": "downloads/Stars-Connect-Android.apk",
-      "bytes": 56748819,
-      "sha256": "9b5be7da242a6a203ffa5d75c07f5f16a55175d43bd7fed65070904d9d7b45be"
-    },
-    "windows": {
-      "path": "downloads/Stars-Connect-Windows-x64.zip",
-      "bytes": 53214898,
-      "sha256": "370260bd9ba7d2aa93c0ee5d4e30126310f2dc35912bf6fda0143ae007385111"
-    },
-    "macos": {
-      "path": "downloads/Stars-Connect-macOS.zip",
-      "bytes": 68994506,
-      "sha256": "5d34ada4ccbf9d440eebb6e5cf2c3ef86e5eb6a5ad7e39d679c78ef10266a4cf"
-    }
-  }
+  "files": {}
 }

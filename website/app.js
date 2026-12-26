@@ -37,26 +37,4 @@ function showPage(delta){
 $('#back').onclick=()=>showPage(-4);
 $('#next').onclick=()=>showPage(4);
 showPage(0);
-
-const icon = $('.outline svg');
-document.querySelectorAll('.platforms a').forEach(a=>a.prepend(icon.cloneNode(true)));
-
-const ua = navigator.userAgent;
-const appleMobile = /iPhone|iPad|iPod/.test(ua) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
-const device = /Android/.test(ua) ? 'Android' : /Windows/.test(ua) ? 'Windows' : /Macintosh/.test(ua) ? 'Mac' : '';
-if(appleMobile){
-  $('.actions').prepend($('.actions a[href="#guide"]'));
-} else if(device){
-  const choice = document.querySelector('[data-device="'+device+'"]');
-  choice.classList.add('suggested');
-  $('.platforms').prepend(choice);
-}
-function updateDownloads(){
-  if(appleMobile) $('#device').textContent=copy.ios;
-  else if(device) $('.primary span').textContent=copy.platform.replace('{device}',device);
-}
-updateDownloads();
-document.addEventListener('localechange',()=>{
-  showPage(0);
-  updateDownloads();
-});
+document.addEventListener('localechange',()=>showPage(0));

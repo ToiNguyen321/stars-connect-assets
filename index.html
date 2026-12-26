@@ -12,7 +12,7 @@
 <script defer src="website/messages.js"></script>
 <script defer src="website/language.js"></script>
 <script defer src="website/gallery.js?v=5"></script>
-<script defer src="website/app.js?v=5"></script>
+<script defer src="website/app.js?v=6"></script>
 <script defer src="website/sky.js?v=5"></script>
 <script defer src="website/play.js?v=5"></script>
 </head>
@@ -28,7 +28,6 @@
 <header class="wrap">
 <a class="brand" href="#home"><svg><use href="#star"/></svg>Stars Connect</a>
 <nav id="navigation"><a href="#home"><span data-i18n="home">Home</span></a><a href="#guide"><span data-i18n="tryDemo">Try it</span></a><a href="#gallery"><span data-i18n="levels">Levels</span></a></nav>
-<a class="outline" href="#download"><svg><use href="#down"/></svg><span data-i18n="download">Download</span></a>
 <select id="language" hidden></select>
 <button class="menu" data-label="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation">☰</button>
 </header>
@@ -37,8 +36,7 @@
 <div class="label"><i>✦</i> <span data-i18n="tag">Puzzles under the stars</span></div>
 <h1>Stars<br><span>Connect</span></h1>
 <p><span data-i18n="intro">Connect the stars in one stroke.</span><br><span data-i18n="reveal">Light up a picture in each of 60 levels.</span></p>
-<div class="actions"><a class="primary" href="#download"><svg><use href="#down"/></svg><span data-i18n="download">Download</span></a>
-<a href="#guide"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z" fill="currentColor" stroke="none"/></svg><span data-i18n="tryDemo">Try it</span></a></div>
+<div class="actions"><a class="primary" href="#guide"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z" fill="currentColor" stroke="none"/></svg><span data-i18n="tryDemo">Try it</span></a></div>
 </div>
 <div class="art"><img src="content/v1/assets/StellarWhale.png" data-label="whale" alt="Whale made of starlight" fetchpriority="high"></div>
 </div>
@@ -63,22 +61,6 @@
 <div class="label">✦ <span data-i18n="gallery">Game artwork</span></div><h2><span data-i18n="explore">Explore all 60 levels</span></h2>
 <div class="controls"><button id="back" data-label="prev" aria-label="Previous images"><svg><use href="#arrow"/></svg></button><span id="count" aria-live="polite"></span><button id="next" data-label="next" aria-label="Next images"><svg><use href="#arrow"/></svg></button></div>
 <div id="pictures"></div>
-</section>
-<section class="wrap block" id="download">
-<div class="label">✦ <span data-i18n="offline">Play offline</span></div><h2><span data-i18n="get">Download Stars Connect</span></h2>
-<p><span data-i18n="choose">Choose your device. Once installed, you can play all 60 levels offline.</span></p>
-<div id="device"></div>
-<div class="platforms">
-<a data-device="Android" download href="downloads/Stars-Connect-Android.apk?v=9b5be7da242a"><span data-i18n="platform" data-platform="Android">Download for Android</span><small><span data-i18n="phone">64-bit phones</span> · 54 MB</small></a>
-<a data-device="Windows" download href="downloads/Stars-Connect-Windows-x64.zip?v=370260bd9ba7"><span data-i18n="platform" data-platform="Windows">Download for Windows</span><small><span data-i18n="computer">64-bit PCs</span> · 51 MB</small></a>
-<a data-device="Mac" download href="downloads/Stars-Connect-macOS.zip?v=5d34ada4ccbf"><span data-i18n="platform" data-platform="Mac">Download for Mac</span><small><span data-i18n="chip">Apple M-series chips</span> · 66 MB</small></a>
-</div>
-<details><summary><span data-i18n="install">How do I install the game?</span></summary>
-<p><b>Android</b> · <span data-i18n="apk">Open the APK in Downloads and tap Install.</span></p>
-<p><b>Windows</b> · <span data-i18n="zip">Right-click the ZIP, select Extract All, then open Stars Connect in the extracted folder.</span></p>
-<p><b>Mac</b> · <span data-i18n="mac">Double-click the ZIP and drag Stars Connect into Applications.</span></p>
-</details>
-<img class="butterfly" loading="lazy" alt="" src="content/v1/assets/CelestialButterfly.png">
 </section>
 </main>
 <footer class="wrap"><a class="brand" href="#home"><svg><use href="#star"/></svg>Stars Connect</a><a href="privacy.html" data-i18n="privacy">Privacy Policy</a><a href="delete-data.html" data-i18n="delete">Request data deletion</a><a href="#home"><span data-i18n="top">Back to top</span> ↑</a></footer>

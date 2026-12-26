@@ -4,7 +4,11 @@
 
 [Hướng dẫn](game/v1/README.md) · [Cấu hình duy nhất](game/v1/app.json). Kiểm tra bằng `python3 scripts/check.py`.
 
-## Trang tải
+## Tạm ngừng tải ứng dụng
+
+Trang web chỉ cho chơi thử. Ba bản cài đã được rút khỏi đường dẫn hiện tại. Khi mở lại, hoàn tác riêng commit “Pause installer downloads” trên đúng nhánh để khôi phục liên kết, tệp và bản kê. Kiểm tra phiên bản trước khi đẩy. Việc này không bật cập nhật hoặc tải màn trong app.
+
+## Tài liệu trước khi tạm ngừng tải
 
 Trang tải đa ngôn ngữ và kho nội dung tĩnh cho game Unity Stars Connect. Mở `index.html` hoặc chạy `python3 -m http.server 8000 --bind 127.0.0.1` và truy cập http://127.0.0.1:8000.
 

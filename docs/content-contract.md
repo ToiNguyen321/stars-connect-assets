@@ -26,6 +26,6 @@ Giữ nguyên tên và dữ liệu gói đã phát hành trong cùng kênh. Khi 
 
 ## Gói theo phiên bản
 
-- Bản 0.1.1 giữ mapDownloadsEnabled bằng false. 61.map trên main thuộc đợt thử Vườn sao cũ. Giữ riêng bộ duyệt 61–100 gồm ba gói bắt đầu ở 61, 71 và 86. Không đồng bộ Builds/Maps, Builds/Expansion hoặc Builds/MapReview-0.1.1 lên main.
+- Bản 0.1.1 giữ mapDownloadsEnabled bằng false. Trước khi mở tải lần đầu, bộ Release sky61, sky71 và sky86 đã thay demo Vườn sao trên main. Các tệp tương ứng trong maps là 61.map, 71.map và 86.map. Chưa có mapReleases trong app.json. Kiểm tra nâng cấp từ máy đã cài demo trước khi bật tải. Không đồng bộ Builds/Maps, Builds/Expansion hoặc Builds/MapReview-0.1.1 lên main.
 - Khi sửa chữ màn 1–60, dùng bản vá với first bằng 1. Với gói mở rộng, giữ first và packId, tăng version. Kiểm tra bản Release chỉ có en, zh-Hans, ja, es, pt-BR. Bản Dev có thêm vi.
 - Sau khi duyệt trên develop, lấy `Builds/MapRevisions/Release/v{version}/{first}.map` từ Unity, đưa lên `game/v1/maps/v{version}/{first}.map` rồi đối chiếu dung lượng và SHA-256 với tệp .map.json đi kèm. Chỉ khi được phép kích hoạt, đưa đối tượng từ .map.json vào mapReleases của app.json, mỗi first một mục. Kiểm tra minimumAppVersion và bản cài có sẵn trước khi mở tải. Giữ app.json trong giới hạn 16 KiB.

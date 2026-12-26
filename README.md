@@ -22,7 +22,7 @@ Bản release dùng en, zh-Hans, ja, es và pt-BR. Bản dev giữ thêm vi. Khi
 
 ## Map trong game
 
-Game kèm 60 màn và hai bài tập. [61.map](game/v1/maps/61.map) là bộ thử Vườn sao 61–70 cũ. Bộ 61–100 mới vẫn đang duyệt ở máy Unity. Giữ nguyên tệp cũ và nhánh map-demo-v1.
+Game kèm 60 màn và hai bài tập. Bộ Release 61–100 đã thay gói demo Vườn sao trên main. [Bản kê](game/v1/index.json) liệt kê 61.map (61–70), 71.map (71–85) và 86.map (86–100). Tải map trong game vẫn tắt. Việc thay tệp trên máy chủ không thay gói demo đã cài trên thiết bị. Kiểm tra riêng máy có demo trước khi mở tải.
 
 Chạy hai lệnh sau để kiểm tra ở thư mục gốc repo.
 

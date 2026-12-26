@@ -106,7 +106,7 @@
   function update(){
     cancelAnimationFrame(frame);
     button.textContent=paused?'▷':'Ⅱ';
-    button.title=paused?'Bật chuyển động':'Tạm dừng chuyển động';
+    button.title=paused?copy.resume:copy.pause;
     button.setAttribute('aria-label',button.title);
     if(!paused&&visible&&!document.hidden)frame=requestAnimationFrame(tick);
   }
@@ -117,6 +117,7 @@
   hero.onpointerleave=()=>{tx=ty=0;};
   button.onclick=()=>{paused=!paused;update();};
   media.onchange=()=>{paused=media.matches;update();};
+  document.addEventListener('localechange',update);
   document.addEventListener('visibilitychange',update);
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;update();}).observe(hero);
   const observer=new ResizeObserver(resize);

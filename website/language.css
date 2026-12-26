@@ -1,0 +1,20 @@
+#language {
+  color-scheme: dark;
+  background: #101e40;
+  color: #fffaf0;
+  border: 1px solid #a3beff66;
+  border-radius: 22px;
+  font: 14px system-ui, sans-serif;
+  padding: 9px 10px;
+  max-width: 45%;
+  cursor: pointer;
+}
+@media(max-width: 800px) {
+  header.wrap #language { margin-left: auto; max-width: 40%; }
+  header.wrap .outline { display: none; }
+}
+@media(max-width: 400px) {
+  header.wrap #language { max-width: 35%; padding-inline: 5px; }
+  header.wrap .menu { margin-left: 0; }
+  header.wrap .brand { font-size: 17px; gap: 5px; }
+}

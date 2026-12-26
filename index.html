@@ -1,17 +1,20 @@
 <!doctype html>
-<html lang="vi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#07132f">
-<meta name="description" content="Nối sao bằng một nét, mở khóa 60 bức tranh trong Stars Connect. Tải game và chơi ngoại tuyến.">
-<title>Stars Connect · Nối sao một nét</title>
+<meta name="description" content="Connect the stars in one stroke and reveal 60 pictures. Download Stars Connect to play offline.">
+<title>Stars Connect · One-line puzzles</title>
 <link rel="icon" href="website/icon.svg">
-<link rel="stylesheet" href="website/style.css?v=4">
-<script defer src="website/gallery.js"></script>
-<script defer src="website/app.js?v=4"></script>
-<script defer src="website/sky.js"></script>
-<script defer src="website/play.js"></script>
+<link rel="stylesheet" href="website/style.css?v=5">
+<link rel="stylesheet" href="website/language.css">
+<script defer src="website/messages.js"></script>
+<script defer src="website/language.js"></script>
+<script defer src="website/gallery.js?v=5"></script>
+<script defer src="website/app.js?v=5"></script>
+<script defer src="website/sky.js?v=5"></script>
+<script defer src="website/play.js?v=5"></script>
 </head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -24,60 +27,61 @@
 <canvas id="sky" aria-hidden="true"></canvas><canvas id="orbit" aria-hidden="true"></canvas>
 <header class="wrap">
 <a class="brand" href="#home"><svg><use href="#star"/></svg>Stars Connect</a>
-<nav id="navigation"><a href="#home">Trang chủ</a><a href="#guide">Chơi thử</a><a href="#gallery">Các màn chơi</a></nav>
-<a class="outline" href="#download"><svg><use href="#down"/></svg>Tải game</a>
-<button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation">☰</button>
+<nav id="navigation"><a href="#home"><span data-i18n="home">Home</span></a><a href="#guide"><span data-i18n="tryDemo">Try it</span></a><a href="#gallery"><span data-i18n="levels">Levels</span></a></nav>
+<a class="outline" href="#download"><svg><use href="#down"/></svg><span data-i18n="download">Download</span></a>
+<select id="language" hidden></select>
+<button class="menu" data-label="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation">☰</button>
 </header>
 <div class="intro wrap">
 <div class="copy">
-<div class="label"><i>✦</i> Giải đố dưới trời sao</div>
+<div class="label"><i>✦</i> <span data-i18n="tag">Puzzles under the stars</span></div>
 <h1>Stars<br><span>Connect</span></h1>
-<p>Nối các vì sao bằng một nét vẽ.<br>Thắp sáng từng bức tranh qua 60 màn chơi.</p>
-<div class="actions"><a class="primary" href="#download"><svg><use href="#down"/></svg>Tải game</a>
-<a href="#guide"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z" fill="currentColor" stroke="none"/></svg>Chơi thử</a></div>
+<p><span data-i18n="intro">Connect the stars in one stroke.</span><br><span data-i18n="reveal">Light up a picture in each of 60 levels.</span></p>
+<div class="actions"><a class="primary" href="#download"><svg><use href="#down"/></svg><span data-i18n="download">Download</span></a>
+<a href="#guide"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z" fill="currentColor" stroke="none"/></svg><span data-i18n="tryDemo">Try it</span></a></div>
 </div>
-<div class="art"><img src="content/v1/assets/StellarWhale.png" alt="Cá voi ánh sao" fetchpriority="high"></div>
+<div class="art"><img src="content/v1/assets/StellarWhale.png" data-label="whale" alt="Whale made of starlight" fetchpriority="high"></div>
 </div>
-<button id="motion" aria-label="Tạm dừng chuyển động" title="Tạm dừng chuyển động">Ⅱ</button>
-<a class="scroll" href="#guide" aria-label="Xem cách chơi"><svg><use href="#arrow"/></svg></a>
+<button id="motion" data-label="pause" aria-label="Pause animation" title="Pause animation">Ⅱ</button>
+<a class="scroll" href="#guide" data-label="guide" aria-label="How to play"><svg><use href="#arrow"/></svg></a>
 </section>
 <section class="wrap block guide" id="guide">
 <div class="rules">
-<div class="label">✦ Chơi thử</div><h2>Vẽ chiếc đồng hồ cát</h2>
-<p>Chọn một ngôi sao rồi kéo đến sao kế bên. Hãy thắp sáng cả 8 đoạn mà không đi lại đoạn nào.</p>
-<p>Bạn có thể đi qua ngôi sao ở giữa nhiều lần. Nếu gặp đường cụt, hãy lùi một bước và thử hướng khác.</p>
+<div class="label">✦ <span data-i18n="tryDemo">Try it</span></div><h2><span data-i18n="draw">Draw an hourglass</span></h2>
+<p><span data-i18n="rule">Pick a star and drag to a neighboring star. Light up all 8 lines without tracing any line twice.</span></p>
+<p><span data-i18n="tip">You can visit the center star more than once. If you get stuck, undo a step and try another direction.</span></p>
 </div>
 <div class="demo">
-<div id="board" role="group" aria-label="Nối sao hình đồng hồ cát">
+<div id="board" role="group" data-label="board" aria-label="Hourglass star puzzle">
 <svg viewBox="0 0 100 100" aria-hidden="true"></svg>
 </div>
-<div id="hint" role="status">Chạm vào một ngôi sao để bắt đầu</div>
-<div class="tools"><button id="undo" disabled>↶ Lùi một bước</button><button id="reset">Chơi lại</button></div>
+<div id="hint" role="status"><span data-i18n="start">Tap a star to start</span></div>
+<div class="tools"><button id="undo" disabled>↶ <span data-i18n="undo">Undo</span></button><button id="reset"><span data-i18n="reset">Restart</span></button></div>
 </div>
 </section>
 <section class="wrap block" id="gallery">
-<div class="label">✦ Ảnh trong game</div><h2>Khám phá 60 màn chơi</h2>
-<div class="controls"><button id="back" aria-label="Ảnh trước"><svg><use href="#arrow"/></svg></button><span id="count" aria-live="polite"></span><button id="next" aria-label="Ảnh sau"><svg><use href="#arrow"/></svg></button></div>
+<div class="label">✦ <span data-i18n="gallery">Game artwork</span></div><h2><span data-i18n="explore">Explore all 60 levels</span></h2>
+<div class="controls"><button id="back" data-label="prev" aria-label="Previous images"><svg><use href="#arrow"/></svg></button><span id="count" aria-live="polite"></span><button id="next" data-label="next" aria-label="Next images"><svg><use href="#arrow"/></svg></button></div>
 <div id="pictures"></div>
 </section>
 <section class="wrap block" id="download">
-<div class="label">✦ Chơi ngoại tuyến</div><h2>Tải Stars Connect</h2>
-<p>Chọn thiết bị của bạn. Sau khi cài đặt, bạn có thể chơi cả 60 màn mà không cần mạng.</p>
+<div class="label">✦ <span data-i18n="offline">Play offline</span></div><h2><span data-i18n="get">Download Stars Connect</span></h2>
+<p><span data-i18n="choose">Choose your device. Once installed, you can play all 60 levels offline.</span></p>
 <div id="device"></div>
 <div class="platforms">
-<a data-device="Android" download href="downloads/Stars-Connect-Android.apk?v=ab6b4f0219f4">Tải cho Android<small>Điện thoại 64 bit · 51 MB</small></a>
-<a data-device="Windows" download href="downloads/Stars-Connect-Windows-x64.zip?v=6d3be14213ca">Tải cho Windows<small>Máy tính 64 bit · 42 MB</small></a>
-<a data-device="Mac" download href="downloads/Stars-Connect-macOS.zip?v=4667593ee4fc">Tải cho Mac<small>Chip Apple dòng M · 40 MB</small></a>
+<a data-device="Android" download href="downloads/Stars-Connect-Android.apk?v=ab6b4f0219f4"><span data-i18n="platform" data-platform="Android">Download for Android</span><small><span data-i18n="phone">64-bit phones</span> · 51 MB</small></a>
+<a data-device="Windows" download href="downloads/Stars-Connect-Windows-x64.zip?v=6d3be14213ca"><span data-i18n="platform" data-platform="Windows">Download for Windows</span><small><span data-i18n="computer">64-bit PCs</span> · 42 MB</small></a>
+<a data-device="Mac" download href="downloads/Stars-Connect-macOS.zip?v=4667593ee4fc"><span data-i18n="platform" data-platform="Mac">Download for Mac</span><small><span data-i18n="chip">Apple M-series chips</span> · 40 MB</small></a>
 </div>
-<details><summary>Cài đặt sau khi tải thế nào?</summary>
-<p><b>Android</b> · Mở tệp APK trong mục Tải xuống và chọn Cài đặt.</p>
-<p><b>Windows</b> · Nhấp chuột phải vào tệp ZIP, chọn Giải nén tất cả rồi mở Stars Connect trong thư mục vừa giải nén.</p>
-<p><b>Mac</b> · Nhấp đúp vào tệp ZIP rồi kéo Stars Connect vào thư mục Ứng dụng.</p>
+<details><summary><span data-i18n="install">How do I install the game?</span></summary>
+<p><b>Android</b> · <span data-i18n="apk">Open the APK in Downloads and tap Install.</span></p>
+<p><b>Windows</b> · <span data-i18n="zip">Right-click the ZIP, select Extract All, then open Stars Connect in the extracted folder.</span></p>
+<p><b>Mac</b> · <span data-i18n="mac">Double-click the ZIP and drag Stars Connect into Applications.</span></p>
 </details>
 <img class="butterfly" loading="lazy" alt="" src="content/v1/assets/CelestialButterfly.png">
 </section>
 </main>
-<footer class="wrap"><a class="brand" href="#home"><svg><use href="#star"/></svg>Stars Connect</a><a href="#home">Về đầu trang ↑</a></footer>
-<dialog><button aria-label="Đóng">×</button><img alt=""><p></p></dialog>
+<footer class="wrap"><a class="brand" href="#home"><svg><use href="#star"/></svg>Stars Connect</a><a href="privacy.html" data-i18n="privacy">Privacy Policy</a><a href="delete-data.html" data-i18n="delete">Request data deletion</a><a href="#home"><span data-i18n="top">Back to top</span> ↑</a></footer>
+<dialog><button data-label="close" aria-label="Close">×</button><img alt=""><p></p></dialog>
 </body>
 </html>

@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="vi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stars Connect · Yêu cầu xóa dữ liệu / Data deletion</title>
+<title>Stars Connect · Request data deletion</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#081631;color:#e8efff;font:17px/1.65 system-ui,sans-serif}
@@ -17,18 +17,18 @@ p{margin:.6em 0}
 small{color:#bcc9e8}
 a{color:#9ae6ff;overflow-wrap:anywhere;text-underline-offset:4px}
 header a{padding:10px 0}
-#english,#english:target ~ #vi{display:none}
-#english:target{display:block}
 ol{padding-left:1.4em}
 li{margin:.55em 0}
 .action{display:inline-block;padding:12px 20px;background:#ffdf94;color:#081631;font-weight:700;text-decoration:none;border-radius:12px}
 footer{border-top:1px solid #34527f;margin-top:2em;padding-top:1em}
 </style>
+<link rel="stylesheet" href="website/language.css">
+<script defer src="website/language.js"></script>
 </head>
 <body>
 <main>
-<article id="english" lang="en">
-<header><strong>Stars Connect – Line Puzzles</strong><a href="#vi" lang="vi">Tiếng Việt</a></header>
+<header><strong>✦ Stars Connect</strong><select id="language" hidden></select></header>
+<article lang="en">
 <h1>Request data deletion</h1>
 <p>You can send a request even if you’ve uninstalled the game. No account is required.</p>
 <ol>
@@ -45,27 +45,83 @@ footer{border-top:1px solid #34527f;margin-top:2em;padding-top:1em}
 <h2>Delete saved progress on Android</h2>
 <p>We can’t erase files on your phone by email. Open <strong>Settings → Apps → Stars Connect → Storage → Clear data</strong> and confirm. Some phones call this “Clear storage”.</p>
 <p>This immediately removes your saved progress, unfinished drawings, best times, preferences and downloaded levels from that device. It does not erase information already sent.</p>
-<footer><a href="privacy.html#english">Privacy Policy</a></footer>
+<footer><a href="privacy.html">Privacy Policy</a></footer>
 </article>
-<article id="vi" lang="vi">
-<header><strong>Stars Connect – Vẽ một nét</strong><a href="#english" lang="en">English</a></header>
-<h1>Yêu cầu xóa dữ liệu</h1>
-<p>Bạn có thể gửi yêu cầu ngay cả khi đã gỡ trò chơi. Bạn không cần đăng nhập hay cài lại ứng dụng.</p>
+<article lang="zh-Hans" hidden>
+<h1>申请删除数据</h1>
+<p>即使已卸载游戏，也可以提交请求。无需账号。</p>
 <ol>
-<li>Nhấn nút bên dưới hoặc soạn thư gửi đến <a href="mailto:GTop.06368@gmail.com">GTop.06368@gmail.com</a> với tiêu đề “Stars Connect – Yêu cầu xóa dữ liệu”.</li>
-<li>Ghi rõ bạn muốn xóa thông tin nào, chẳng hạn như thư đã gửi cho bộ phận hỗ trợ hoặc lịch sử chơi. Bạn cũng có thể yêu cầu xóa tất cả dữ liệu mà chúng tôi xác định được là của bạn.</li>
-<li>Gửi thư. Nếu muốn xóa thư đã trao đổi trước đây, hãy dùng địa chỉ email bạn đã dùng khi liên hệ để chúng tôi tìm đúng thư.</li>
+<li>点击下方按钮，或发送邮件至 <a href="mailto:GTop.06368@gmail.com">GTop.06368@gmail.com</a>，主题为“Stars Connect – 申请删除数据”。</li>
+<li>请说明要删除的内容，例如与客服的通信或游玩记录。也可以要求删除所有能确认与你有关的数据。</li>
+<li>发送邮件。如果请求涉及之前的通信，请使用当时的邮箱地址，以便我们查找。</li>
 </ol>
-<p><a class="action" href="mailto:GTop.06368@gmail.com?subject=Stars%20Connect%20%E2%80%93%20Y%C3%AAu%20c%E1%BA%A7u%20x%C3%B3a%20d%E1%BB%AF%20li%E1%BB%87u&amp;body=T%C3%B4i%20mu%E1%BB%91n%20x%C3%B3a%20d%E1%BB%AF%20li%E1%BB%87u%20sau%20trong%20Stars%20Connect%20%28ghi%20lo%E1%BA%A1i%20d%E1%BB%AF%20li%E1%BB%87u%20ho%E1%BA%B7c%20%E2%80%9Ct%E1%BA%A5t%20c%E1%BA%A3%E2%80%9D%29%3A%20">Soạn thư yêu cầu xóa</a></p>
-<h2>Dữ liệu được xóa và thời gian lưu giữ</h2>
-<p><strong>Email.</strong> Chúng tôi xóa những thư hỗ trợ mà bạn yêu cầu và xóa toàn bộ thư trao đổi về yêu cầu này ngay khi xử lý xong.</p>
-<p><strong>Lịch sử chơi và thông báo.</strong> Stars Connect không có tài khoản nên chỉ với địa chỉ email, chúng tôi có thể không tìm được dữ liệu trò chơi của bạn. Chúng tôi sẽ báo cho bạn nếu không tìm được. Nếu xác định được dữ liệu nào là của bạn, chúng tôi sẽ yêu cầu Google xóa theo đề nghị của bạn.</p>
-<p>Kể từ khi chúng tôi gửi yêu cầu đến Google, việc xóa <a href="https://support.google.com/analytics/answer/9283607?hl=vi">lịch sử chơi của bạn</a> có thể mất đến 63 ngày. Việc xóa <a href="https://firebase.google.com/support/privacy">thông tin dùng để gửi thông báo</a> có thể mất đến 180 ngày, kể cả các bản sao lưu.</p>
-<p><strong>Số liệu tổng hợp</strong> như tổng số người đã vượt qua một màn có thể vẫn còn trong báo cáo. Những con số này không cho biết bạn là ai và không có thời hạn xóa cố định.</p>
-<h2>Xóa tiến độ trên điện thoại Android</h2>
-<p>Chúng tôi không thể xóa dữ liệu trên máy bạn qua email. Để tự xóa, hãy vào <strong>Cài đặt → Ứng dụng → Stars Connect → Bộ nhớ → Xóa dữ liệu</strong> rồi xác nhận. Trên một số máy, mục này có tên là “Xóa bộ nhớ”.</p>
-<p>Thao tác này xóa ngay tiến độ, hình đang vẽ dở, thành tích, tùy chọn và các màn đã tải về trên máy đó. Dữ liệu đã gửi trước đây không tự động bị xóa.</p>
-<footer><a href="privacy.html#vi">Chính sách quyền riêng tư</a></footer>
+<p><a class="action" href="mailto:GTop.06368@gmail.com?subject=Stars%20Connect%20%E2%80%93%20%E7%94%B3%E8%AF%B7%E5%88%A0%E9%99%A4%E6%95%B0%E6%8D%AE&amp;body=%E8%AF%B7%E5%88%A0%E9%99%A4%E4%BB%A5%E4%B8%8B%20Stars%20Connect%20%E6%95%B0%E6%8D%AE%EF%BC%88%E8%AF%B7%E6%B3%A8%E6%98%8E%E6%95%B0%E6%8D%AE%E7%B1%BB%E5%9E%8B%E6%88%96%E5%A1%AB%E5%86%99%E2%80%9C%E5%85%A8%E9%83%A8%E2%80%9D%EF%BC%89%EF%BC%9A%20">撰写删除请求</a></p>
+<h2>删除和保留的内容</h2>
+<p><strong>电子邮件</strong> 我们会删除你指定的客服邮件，并在处理完请求后立即删除与此次请求有关的往来邮件。</p>
+<p><strong>游玩记录和通知</strong> Stars Connect 没有账号，仅凭邮箱地址可能无法找到你的游戏数据。如果找不到，我们会告知你。如果能核实哪些记录属于你，我们会要求 Google 按你的请求删除数据。</p>
+<p>我们向 Google 提交删除请求后，删除<a href="https://support.google.com/analytics/answer/9283607?hl=zh-Hans">个人游玩记录</a>最长可能需要 63 天。删除<a href="https://firebase.google.com/support/privacy">用于发送通知的信息</a>（包括备份）最长可能需要 180 天。</p>
+<p>汇总统计数据（例如通过某一关的玩家总数）可能会保留在报告中。这些数据没有固定的删除日期，也无法识别你的身份。</p>
+<h2>删除 Android 设备上保存的进度</h2>
+<p>我们无法通过邮件删除你手机上的文件。请打开<strong>设置 → 应用 → Stars Connect → 存储 → 清除数据</strong>并确认。部分手机上此选项称为“清除存储空间”。</p>
+<p>此操作会立即从该设备上删除保存的进度、未完成的图画、最佳用时、偏好设置和已下载的关卡。已发送的信息不会被删除。</p>
+<footer><a href="privacy.html">隐私政策</a></footer>
+</article>
+<article lang="ja" hidden>
+<h1>データ削除の申請</h1>
+<p>ゲームをアンインストールした後でも申請できます。アカウントは不要です。</p>
+<ol>
+<li>下のボタンからメールを作成するか、件名を「Stars Connect – データ削除の申請」として <a href="mailto:GTop.06368@gmail.com">GTop.06368@gmail.com</a> 宛てにメールを書いてください。</li>
+<li>サポートとのやり取りやプレイ履歴など、削除したい内容をお知らせください。ご本人に関連すると確認できるすべてのデータの削除も申請できます。</li>
+<li>メールを送信してください。以前のやり取りに関する申請では、該当するメールを探せるように当時と同じメールアドレスをお使いください。</li>
+</ol>
+<p><a class="action" href="mailto:GTop.06368@gmail.com?subject=Stars%20Connect%20%E2%80%93%20%E3%83%87%E3%83%BC%E3%82%BF%E5%89%8A%E9%99%A4%E3%81%AE%E7%94%B3%E8%AB%8B&amp;body=Stars%20Connect%20%E3%81%AE%E6%AC%A1%E3%81%AE%E3%83%87%E3%83%BC%E3%82%BF%E3%82%92%E5%89%8A%E9%99%A4%E3%81%97%E3%81%A6%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%EF%BC%88%E3%83%87%E3%83%BC%E3%82%BF%E3%81%AE%E7%A8%AE%E9%A1%9E%E3%81%BE%E3%81%9F%E3%81%AF%E3%80%8C%E3%81%99%E3%81%B9%E3%81%A6%E3%80%8D%E3%81%A8%E8%A8%98%E5%85%A5%EF%BC%89%EF%BC%9A%20">削除申請メールを作成</a></p>
+<h2>削除される情報と残る情報</h2>
+<p><strong>メール</strong> ご指定のサポートメールを削除し、今回の申請に関するやり取りも対応が完了し次第削除します。</p>
+<p><strong>プレイ履歴と通知</strong> Stars Connect にはアカウントがないため、メールアドレスだけではゲームデータを特定できない場合があります。見つからない場合はその旨をお伝えします。ご本人の記録を確認できた場合は、指定されたデータの削除を Google に依頼します。</p>
+<p>Google に削除を依頼してから、<a href="https://support.google.com/analytics/answer/9283607?hl=ja">個別のプレイ記録</a>の削除には最長63日、<a href="https://firebase.google.com/support/privacy">通知の配信に使う情報</a>の削除にはバックアップを含めて最長180日かかる場合があります。</p>
+<p>ステージをクリアした人数などの集計値はレポートに残ることがあります。これらの集計値に決まった削除日はなく、個人を特定することもできません。</p>
+<h2>Android で保存した進行状況を削除する</h2>
+<p>メールで端末内のファイルを削除することはできません。<strong>設定 → アプリ → Stars Connect → ストレージ → データを消去</strong>を選び、確定してください。機種によっては「ストレージを消去」と表示されます。</p>
+<p>その端末に保存された進行状況、描きかけの絵、ベストタイム、設定、ダウンロードしたステージが直ちに削除されます。送信済みの情報は削除されません。</p>
+<footer><a href="privacy.html">プライバシーポリシー</a></footer>
+</article>
+<article lang="es" hidden>
+<h1>Solicitar la eliminación de datos</h1>
+<p>Puedes enviar una solicitud aunque hayas desinstalado el juego. No necesitas una cuenta.</p>
+<ol>
+<li>Usa el botón de abajo o escribe a <a href="mailto:GTop.06368@gmail.com">GTop.06368@gmail.com</a> con el asunto «Stars Connect – Solicitar la eliminación de datos».</li>
+<li>Indica qué quieres eliminar, por ejemplo, una conversación con soporte o tu historial de juego. También puedes pedirnos que eliminemos todos los datos que podamos asociar contigo.</li>
+<li>Envía el correo. Si tu solicitud se refiere a una conversación anterior, usa la misma dirección de correo para que podamos encontrarla.</li>
+</ol>
+<p><a class="action" href="mailto:GTop.06368@gmail.com?subject=Stars%20Connect%20%E2%80%93%20Solicitar%20la%20eliminaci%C3%B3n%20de%20datos&amp;body=Por%20favor%2C%20eliminen%20los%20siguientes%20datos%20de%20Stars%20Connect%20%28indica%20cu%C3%A1les%20o%20escribe%20%C2%ABtodos%C2%BB%29%3A%20">Redactar solicitud de eliminación</a></p>
+<h2>Qué eliminamos y qué se conserva</h2>
+<p><strong>Correos electrónicos.</strong> Eliminamos los mensajes de soporte que indiques y la correspondencia sobre tu solicitud en cuanto terminamos de atenderla.</p>
+<p><strong>Historial de juego y notificaciones.</strong> Stars Connect no tiene cuentas, así que tu correo por sí solo podría no bastar para identificar tus datos de juego. Te avisaremos si no los encontramos. Si podemos verificar qué registros te pertenecen, pediremos a Google que elimine los datos solicitados.</p>
+<p>Una vez enviada la solicitud a Google, la eliminación de los <a href="https://support.google.com/analytics/answer/9283607?hl=es">registros individuales de juego</a> puede tardar hasta 63 días. La eliminación de la <a href="https://firebase.google.com/support/privacy">información usada para enviar notificaciones</a> puede tardar hasta 180 días, incluidas las copias de seguridad.</p>
+<p>Las estadísticas agregadas, como el total de jugadores que completaron un nivel, pueden permanecer en los informes. Estos totales no tienen una fecha fija de eliminación y no te identifican.</p>
+<h2>Borrar el progreso guardado en Android</h2>
+<p>No podemos borrar archivos de tu teléfono por correo electrónico. Abre <strong>Ajustes → Aplicaciones → Stars Connect → Almacenamiento → Borrar datos</strong> y confirma. En algunos teléfonos la opción se llama «Borrar almacenamiento».</p>
+<p>Esto elimina de inmediato el progreso guardado, los dibujos sin terminar, los mejores tiempos, las preferencias y los niveles descargados en ese dispositivo. No borra la información ya enviada.</p>
+<footer><a href="privacy.html">Política de privacidad</a></footer>
+</article>
+<article lang="pt-BR" hidden>
+<h1>Solicitar exclusão de dados</h1>
+<p>Você pode enviar uma solicitação mesmo depois de desinstalar o jogo. Não é preciso ter uma conta.</p>
+<ol>
+<li>Use o botão abaixo ou escreva para <a href="mailto:GTop.06368@gmail.com">GTop.06368@gmail.com</a> com o assunto “Stars Connect – Solicitar exclusão de dados”.</li>
+<li>Informe o que quer excluir, como uma conversa com o suporte ou seu histórico de jogo. Você também pode pedir que excluamos todos os dados que conseguirmos associar a você.</li>
+<li>Envie o e-mail. Se o pedido envolver uma conversa anterior, use o mesmo endereço de e-mail para que possamos encontrá-la.</li>
+</ol>
+<p><a class="action" href="mailto:GTop.06368@gmail.com?subject=Stars%20Connect%20%E2%80%93%20Solicitar%20exclus%C3%A3o%20de%20dados&amp;body=Por%20favor%2C%20excluam%20os%20seguintes%20dados%20do%20Stars%20Connect%20%28especifique%20os%20dados%20ou%20escreva%20%E2%80%9Ctodos%E2%80%9D%29%3A%20">Escrever solicitação de exclusão</a></p>
+<h2>O que excluímos e o que permanece</h2>
+<p><strong>E-mails.</strong> Excluímos as mensagens de suporte que você indicar e apagamos a correspondência sobre a solicitação assim que terminamos de atendê-la.</p>
+<p><strong>Histórico de jogo e notificações.</strong> Como o Stars Connect não tem contas, talvez seu e-mail não seja suficiente para identificar seus dados de jogo. Avisaremos se não conseguirmos encontrá-los. Se pudermos confirmar quais registros são seus, pediremos ao Google que exclua os dados solicitados.</p>
+<p>Depois que enviamos o pedido ao Google, a exclusão dos <a href="https://support.google.com/analytics/answer/9283607?hl=pt-BR">registros individuais de jogo</a> pode levar até 63 dias. A exclusão das <a href="https://firebase.google.com/support/privacy">informações usadas para enviar notificações</a> pode levar até 180 dias, incluindo os backups.</p>
+<p>Estatísticas agregadas, como o total de jogadores que concluíram uma fase, podem permanecer nos relatórios. Esses totais não têm data fixa de exclusão e não identificam você.</p>
+<h2>Excluir o progresso salvo no Android</h2>
+<p>Não podemos apagar arquivos do seu celular por e-mail. Abra <strong>Configurações → Apps → Stars Connect → Armazenamento → Limpar dados</strong> e confirme. Em alguns celulares, a opção se chama “Limpar armazenamento”.</p>
+<p>Isso remove imediatamente o progresso salvo, os desenhos inacabados, os melhores tempos, as preferências e as fases baixadas desse dispositivo. As informações já enviadas não são apagadas.</p>
+<footer><a href="privacy.html">Política de privacidade</a></footer>
 </article>
 </main>
 </body>

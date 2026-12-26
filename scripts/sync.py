@@ -51,6 +51,9 @@ add('maps','catalog.json',maps/'catalog.json',deps)
 for f in sorted((sky/'Resources').glob('Practice*.json')):
     add('maps',f.name,f)
 
+# The Unity reports may use a different language from the website.
+gallery = json.loads((root/'manifests/gallery.json').read_text())
+english_titles = {item['id']: item['alt'] for item in gallery['items']}
 for tag in ['60','UI']:
     page = (build/f'Stars-Connect-{tag}.html').read_text()
     pics = re.findall(r'data:image/jpeg;base64,([\w+/=]+)',page)
@@ -58,8 +61,10 @@ for tag in ['60','UI']:
     assert len(pics)==len(captions)>0
     if tag=='60':
         assert len(pics)==len(catalog['levels'])
-    for i,(pic,title) in enumerate(zip(pics,captions),1):
-        add('gallery',f'{tag}-{i:02}.jpg',base64.b64decode(pic,validate=True),alt=title)
+    for i,pic in enumerate(pics,1):
+        name = f'{tag}-{i:02}.jpg'
+        title = english_titles.get('gallery/'+name, f'{tag} · {i:02}')
+        add('gallery',name,base64.b64decode(pic,validate=True),alt=title)
 
 shutil.copyfile(game/'Docs/StarsConnect.svg',root/'website/icon.svg')
 for key,items in groups.items():

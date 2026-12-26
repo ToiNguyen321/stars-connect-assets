@@ -17,7 +17,6 @@
     const button=document.createElement('button');
     button.style.left=x+'%';
     button.style.top=y+'%';
-    button.setAttribute('aria-label','Sao '+['giữa','trên trái','trên giữa','trên phải','dưới trái','dưới giữa','dưới phải'][i]);
     button.textContent='✦';
     button.onclick=e=>{ if(e.detail===0)visit(i); };
     board.append(button);
@@ -28,14 +27,15 @@
     const moves=edges.some((pair,i)=>pair.includes(current)&&!used.includes(i));
     board.classList.toggle('won',done);
     stars.forEach((star,i)=>{
+      star.setAttribute('aria-label',copy.stars[i]);
       star.classList.toggle('active',i===current);
       star.classList.toggle('lit',steps.includes(i));
     });
     lines.forEach((line,i)=>line.classList.toggle('lit',used.includes(i)));
     $('#undo').disabled=!steps.length;
-    $('#hint').textContent=done?'✦ Bạn đã thắp sáng chiếc đồng hồ cát!':
-      !steps.length?'Chạm vào một ngôi sao để bắt đầu':
-      !moves?'Đường cụt rồi. Hãy lùi một bước.':used.length+' / 8 đoạn đã sáng';
+    $('#hint').textContent=done?'✦ '+copy.won:
+      !steps.length?copy.start:
+      !moves?copy.stuck:copy.progress.replace('{n}',used.length);
   }
   function visit(i){
     const last=steps.at(-1);
@@ -43,7 +43,7 @@
     if(steps.length){
       const edge=edges.findIndex(pair=>pair.includes(last)&&pair.includes(i));
       if(edge<0 || used.includes(edge)){
-        $('#hint').textContent=edge<0?'Hãy chọn sao liền kề.':'Đoạn này đã sáng. Thử hướng khác nhé!';
+        $('#hint').textContent=edge<0?copy.neighbor:copy.used;
         return;
       }
       used.push(edge);
@@ -67,5 +67,6 @@
   board.onpointermove=e=>{if(board.hasPointerCapture(e.pointerId))touch(e);};
   $('#undo').onclick=()=>{steps.pop();used.pop();draw();};
   $('#reset').onclick=()=>{steps.length=used.length=0;draw();};
+  document.addEventListener('localechange',draw);
   draw();
 })();

@@ -51,18 +51,25 @@ li::marker,#count{color:var(--gold)}
 #back svg{transform:rotate(180deg)}
 #pictures,.platforms{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:32px}
 #pictures button{flex-direction:column;background:none;border:none;padding:0}
+/* Show the artwork between the original screenshot's top and bottom controls. */
+#pictures img,dialog img{aspect-ratio:394/574;object-fit:cover}
 #pictures img{width:100%;border-radius:18px;border:1px solid var(--line)}
 dialog{background:#08132f;border:1px solid var(--line);border-radius:20px;text-align:center}
 dialog::backdrop{background:#020718db}
-dialog img{height:72vh;max-width:75vw;object-fit:contain}
+dialog img{width:min(49vh,75vw)}
 dialog p{margin:0}
 dialog button{position:absolute;right:10px;top:10px;font-size:26px}
-.platforms a{display:block;position:relative;padding:24px;border:1px solid var(--line);border-radius:18px;background:#111e3d;font-weight:600}
+.platforms a{display:block;position:relative;padding:24px 46px 24px 24px;border:1px solid var(--line);border-radius:18px;background:#111e3d;font-weight:600}
 .platforms a:hover{border-color:var(--gold)}
 .platforms svg{position:absolute;right:18px;top:26px;color:var(--gold)}
 small{display:block;color:#b4c4e6;font-size:14px;margin-top:10px;font-weight:400}
 .platforms{grid-template-columns:repeat(3,minmax(0,1fr))}
-footer{padding:40px 0}
+footer{padding:40px 0;gap:16px;flex-wrap:wrap}
+.actions{flex-wrap:wrap}
+@media(min-width:801px) and (max-width:1000px){
+  header.wrap .outline{display:none}
+  .copy{max-width:56%}
+}
 @media(max-width:1000px){
 .wrap{width:90%}.art{width:57%;right:-6%}
 .brand{font-size:21px}.copy p{font-size:16px}.outline{padding:8px 15px}
@@ -82,7 +89,7 @@ h1{font-size:clamp(74px,16vw,96px);margin:13px 0 20px}
 .primary{padding:13px 19px}.actions svg{width:20px}
 .scroll{bottom:10px}.block{padding:60px 0}.guide{display:flex;flex-direction:column;gap:25px}.guide img{width:70%}
 .controls{position:static;justify-content:center}#pictures{grid-template-columns:1fr 1fr;gap:12px}
-#pictures button{font-size:14px}.platforms{gap:10px;grid-template-columns:1fr}.platforms a{font-size:14px;padding:15px}.platforms svg{top:calc(50% - 11px)}
+#pictures button{font-size:14px}.platforms{gap:10px;grid-template-columns:1fr}.platforms a{font-size:14px;padding:15px 46px 15px 15px}.platforms svg{top:calc(50% - 11px)}
 p,ol{font-size:16px}
 }
 @media(max-width:380px){.outline svg{display:none}.actions{gap:10px}.primary{padding:12px}}
@@ -126,7 +133,7 @@ details p{font-size:16px}
 }
 @media(min-width:801px) and (max-width:1000px){
 #gallery h2{max-width:calc(100% - 200px)}
-.platforms a{padding:18px 14px}
+.platforms a{padding:18px 42px 18px 14px}
 .platforms svg{top:20px;right:12px}
 }
 @media(max-width:800px){

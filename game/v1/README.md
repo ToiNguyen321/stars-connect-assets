@@ -17,9 +17,25 @@ Mỗi nền tảng có thể thêm `prompt` trong `update.android`, `update.ios`
 }
 ```
 
-- Bỏ `prompt` để dùng giao diện và câu chữ tích hợp. Mặc định `style` là `standard`, có thể chọn `compact` để thu gọn khoảng cách. Nội dung tùy chỉnh không làm bật thông báo.
-- `repeat` chỉ áp dụng khi khuyến nghị. `always` mặc định nhắc mỗi lần mở mới, `daily` sau 24 giờ kể từ khi hiển thị, `once` một lần cho mỗi bản đích. Đổi `latest` nhắc lại nếu bản cài vẫn dưới `recommended`. Bắt buộc luôn hiện khi lấy được cấu hình hợp lệ và bản cài dưới `minimum`. Trạng thái lưu cục bộ.
-- Chọn đúng mã ngôn ngữ `en`, `zh-Hans`, `ja`, `es`, `pt-BR`. Riêng develop hỗ trợ thêm `vi`. Chỉ khai báo phần cần đổi. Mỗi trường thiếu dùng chữ tích hợp của ngôn ngữ đang chơi. Không tự dịch hoặc lấy nội dung ngôn ngữ khác. Không có `message` thì ẩn dòng mô tả.
+### Recommended và Force dùng chung mục nào?
+
+Mỗi nền tảng có một mục `prompt` cho cả hai chế độ. Ví dụ `update.android.prompt.ja` là chữ tiếng Nhật của Android. Khi cùng lúc có cả hai mốc, chỉ hiện một hộp thoại. So sánh phiên bản cài với `minimum` trước, sau đó mới so với `recommended`.
+
+| Trường | Recommended | Force |
+|---|---|---|
+| Điều kiện | minimum ≤ bản cài < recommended | Bản cài < minimum |
+| title, message, style | Dùng chung | Dùng chung |
+| primary | Mở url của nền tảng | Mở cùng url |
+| secondary | Để sau, vào game | Không dùng |
+| retry | Không dùng | Kiểm tra lại cấu hình |
+| repeat | always, once hoặc daily | Bỏ qua, luôn hiện nếu đủ điều kiện và có cấu hình mới hợp lệ |
+
+**Chưa có tiêu đề và mô tả riêng cho từng chế độ.** Nếu đặt chung, chọn câu phù hợp cho cả hai. Khi bỏ `title`, app tự chọn tiêu đề mặc định riêng cho khuyến nghị hoặc bắt buộc theo ngôn ngữ đang chơi. Nhãn nút chỉ thay đổi chữ, không thay đổi hành động. Giữ nhãn đúng chức năng.
+
+**Mặc định trong app**. Không có `update` hoặc thiếu nền tảng thì không hiện thông báo. Bỏ cả `prompt` vẫn áp dụng mốc phiên bản, dùng kiểu tiêu chuẩn, nhắc mỗi lần mở game và dùng chữ tích hợp. Thiếu từng bản dịch thì chỉ trường đó quay về mặc định của ngôn ngữ đang chơi, thiếu `message` thì ẩn dòng mô tả. Prod có en, zh-Hans, ja, es, pt-BR. Dev có thêm vi. Không có dịch tự động.
+
+**Tần suất tính từ lúc hộp thoại hiện**, không đợi nhấn Để sau. `always` là mỗi lần khởi động có cấu hình hợp lệ. `once` ghi nhớ đích gần nhất trên thiết bị. `daily` tính đủ 24 giờ theo đồng hồ thiết bị. Đổi `latest` từ 0.1.2 lên 0.1.3 hiện lại ngay lần mở có mạng tiếp theo nếu bản cài vẫn dưới `recommended`. Chỉ sửa chữ hoặc tăng versionCode không tạo đích mới. Muốn phát hành im lặng thì không nâng ngưỡng nhắc. Lúc offline không dùng cache để ép cập nhật. Không coi đây là kiểm tra quyền sở hữu nội dung.
+
 - `title` tối đa 32, `message` 100, tên nút 22 đơn vị UTF-16. Không dùng thẻ định dạng hoặc xuống dòng. `primary` mở URL đã duyệt. `secondary` chỉ dành cho Để sau. `retry` chỉ dành cho Kiểm tra lại khi bắt buộc. Câu quá dài so với màn hình có thể trở về tiêu đề mặc định hoặc ẩn mô tả. Kiểm tra ảnh trước khi bật.
 - App cũ chưa hỗ trợ `prompt` dùng giao diện tích hợp. Giữ file dưới 16 KiB. Chỉ cập nhật nội dung khi cần, tránh sao chép toàn bộ bản dịch mặc định.
 

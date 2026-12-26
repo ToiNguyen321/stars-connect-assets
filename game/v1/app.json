@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "mapDownloadsEnabled": false,
+  "mapDownloadsEnabled": true,
   "disabledLevels": [],
   "background": "dawn",
   "icon": "default",
   "android": {
-    "minimum": "0.1.0",
-    "latest": "0.1.0",
-    "url": "https://toinguyen321.github.io/stars-connect-assets/downloads/Stars-Connect-Android.apk"
+    "minimum": "0.0.0",
+    "latest": "0.0.0",
+    "url": ""
   },
   "ios": {
     "minimum": "0.0.0",
@@ -15,13 +15,13 @@
     "url": ""
   },
   "windows": {
-    "minimum": "0.1.0",
-    "latest": "0.1.0",
-    "url": "https://toinguyen321.github.io/stars-connect-assets/downloads/Stars-Connect-Windows-x64.zip"
+    "minimum": "0.0.0",
+    "latest": "0.0.0",
+    "url": ""
   },
   "macos": {
-    "minimum": "0.1.0",
-    "latest": "0.1.0",
-    "url": "https://toinguyen321.github.io/stars-connect-assets/downloads/Stars-Connect-macOS.zip"
+    "minimum": "0.0.0",
+    "latest": "0.0.0",
+    "url": ""
   }
 }

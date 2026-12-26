@@ -19,6 +19,17 @@ class Policy(unittest.TestCase):
         for low, prompt in [(ZERO,"0.2.0"),("0.2.0","0.2.0"),("0.2.0","0.9.0")]:
             validate({"update":{"android":dict(minimum=low,recommended=prompt,latest="0.10.0",url=URL)}})
 
+    def test_prompt(self):
+        def check(prompt):
+            validate({"update":{"android":{"prompt":prompt}}})
+        check({})
+        check({"style":"compact","repeat":"once","ja":{"title":"新しい星空"},"en":{"message":"Try it"}})
+        check({"repeat":"daily","pt-BR":{"retry":"Tentar novamente"}})
+        for p in [None,{"repeat":"never"},{"style":"full"},{"en":{"message":"X"*101}},
+                  {"en":{"title":"<b>Title</b>"}},{"zh":{}},{"es":{"secondary":3}}]:
+            with self.assertRaises(ValueError):
+                check(p)
+
     def test_invalid(self):
         for r in [dict(recommended="2.0.0",latest="1.0.0",url=URL),dict(latest="1.0.0",url="http://example.org")]:
             with self.assertRaises(ValueError):
